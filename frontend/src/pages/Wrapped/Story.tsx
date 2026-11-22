@@ -105,14 +105,24 @@ interface StoryProps {
   screens: ScreenId[];
 }
 
+// The screen named in the URL hash (#thanks), or the first. The hash is a screen's name, not
+// its position, because which screens a player gets depends on their stats: signing in can
+// change the list, and a position would then land on a different screen.
+const screenFromHash = (screens: ScreenId[]) => {
+  if (typeof window === "undefined") return 0;
+  const n = screens.indexOf(window.location.hash.slice(1) as ScreenId);
+  return n === -1 ? 0 : n;
+};
+
 const Story: React.FC<StoryProps> = ({ data, screens }) => {
-  const [index, setIndex] = useState(0); // drives the progress segments
+  const [start] = useState(() => screenFromHash(screens));
+  const [index, setIndex] = useState(start); // drives the progress segments
   const [content, setContent] = useState<Content>({
-    main: 0,
+    main: start,
     leaving: null,
     enter: null,
   });
-  const indexRef = useRef(0);
+  const indexRef = useRef(start);
   const busy = useRef(false); // true while a screen change plays; input is ignored
   const timers = useRef<number[]>([]);
   const stage = useRef<HTMLDivElement>(null);
@@ -135,6 +145,8 @@ const Story: React.FC<StoryProps> = ({ data, screens }) => {
       busy.current = true;
       indexRef.current = to;
       setIndex(to);
+      // Replace, not push, so Back leaves the story instead of stepping through it.
+      window.history.replaceState(window.history.state, "", `#${screens[to]}`);
       background.current?.flood(screens[from], screens[to], x, y);
 
       const leaving = root.querySelector<HTMLElement>(
@@ -247,7 +259,7 @@ const Story: React.FC<StoryProps> = ({ data, screens }) => {
       }}
       onClick={onClick}
     >
-      <Background ref={background} screens={screens} initial={screens[0]} />
+      <Background ref={background} screens={screens} initial={screens[start]} />
       <div className={classes.Bars} aria-hidden="true">
         {screens.map((id, n) => (
           <i key={id} className={clsx(n <= index && classes.BarOn)} />

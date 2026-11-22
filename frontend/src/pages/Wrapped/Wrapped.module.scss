@@ -552,6 +552,18 @@ $p8-edge: 0.07; // cqw, half the softness of a dot's rim, about one device pixel
   font-size: 5.4cqw;
 }
 
+.SaveNote {
+  margin-top: 4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3cqw;
+  text-align: center;
+  font-weight: 800;
+  font-size: 4.2cqw;
+  color: #fff;
+}
+
 .BodyCenter {
   text-align: center;
 }
