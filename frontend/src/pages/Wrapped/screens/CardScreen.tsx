@@ -65,6 +65,7 @@ const useShareImage = (
         result = { status: "ready", blob: await renderShareImage(el) };
       } catch (error) {
         console.error("Wrapped share image failed", error);
+        posthog.capture("wrapped_error", { type: "image_render", finish });
         result = { status: "failed" };
       }
       if (current) setImages((all) => ({ ...all, [finish]: result }));
@@ -132,6 +133,7 @@ const CardScreen: React.FC<ScreenProps> = ({ data }) => {
       }
     } catch {
       setShareFailed(true);
+      posthog.capture("wrapped_error", { type: "share", finish });
     } finally {
       sharing.current = false;
     }
@@ -202,7 +204,14 @@ const CardScreen: React.FC<ScreenProps> = ({ data }) => {
                 type="button"
                 data-finish={name}
                 aria-pressed={name === finish}
-                onClick={() => setFinish(name)}
+                onClick={() => {
+                  if (name === finish) return;
+                  setFinish(name);
+                  posthog.capture("wrapped_finish_selected", {
+                    finish: name,
+                    earned_finish: earned,
+                  });
+                }}
               >
                 {t(`card.finishes.${name}`)}
               </button>

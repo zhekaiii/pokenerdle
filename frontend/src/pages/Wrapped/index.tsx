@@ -214,6 +214,14 @@ const WrappedPage: React.FC = () => {
     });
   }, [query.data]);
 
+  const hasCapturedError = useRef(false);
+  const showsError = !data && isError && !isFetching;
+  useEffect(() => {
+    if (!showsError || hasCapturedError.current) return;
+    hasCapturedError.current = true;
+    posthog.capture("wrapped_error", { type: "load" });
+  }, [showsError]);
+
   let screen: React.ReactNode;
   if (!data) {
     screen =

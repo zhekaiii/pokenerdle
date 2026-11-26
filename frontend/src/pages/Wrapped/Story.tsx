@@ -229,8 +229,10 @@ const Story: React.FC<StoryProps> = ({ data, screens }) => {
   useEffect(() => {
     if (screens[content.main] !== "card" || hasCapturedFinal.current) return;
     hasCapturedFinal.current = true;
-    posthog.capture("wrapped_final_screen_reached");
-  }, [content.main, screens]);
+    posthog.capture("wrapped_final_screen_reached", {
+      finish: data.stats?.finish ?? "standard",
+    });
+  }, [content.main, screens, data.stats?.finish]);
 
   const onClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const startedOnControl = pressStartedOnControl.current;
