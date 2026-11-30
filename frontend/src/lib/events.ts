@@ -41,6 +41,7 @@ export type GoogleSignInSource =
   | "settings"
   | "profile_dropdown"
   | "homepage"
+  | "wrapped_thanks"
   | `notice:${string}`;
 
 export interface GoogleSignInClickedEvent {
