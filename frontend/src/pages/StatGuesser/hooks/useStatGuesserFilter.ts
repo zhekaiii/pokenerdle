@@ -19,7 +19,7 @@ const validatingStorage = {
       parsed.data.kind === "format" &&
       parsed.data.formatId.startsWith("champions-reg")
     ) {
-      return { ...parsed.data, formatId: "champions-reg-mc" };
+      return { ...parsed.data, formatId: "champions-reg-md" };
     }
     return parsed.data;
   },
@@ -37,7 +37,7 @@ export const useStatGuesserFilter = () => {
   const setScope = (kind: StatGuessFilter["kind"]) => {
     if (kind === "all") setFilter({ kind: "all" });
     else if (kind === "format")
-      setFilter({ kind: "format", formatId: "champions-reg-mc" });
+      setFilter({ kind: "format", formatId: "champions-reg-md" });
     else
       setFilter({
         kind: "generations",
