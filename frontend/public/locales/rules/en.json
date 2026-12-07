@@ -139,5 +139,56 @@
     "buttons": {
       "playNow": "Play Now"
     }
+  },
+  "pokeChain": {
+    "title": "Rules of PokéChain",
+    "overview": {
+      "title": "🎯 Game Overview",
+      "description": "PokéChain is a multiplayer Pokémon battle game where you and your opponent take turns linking Pokémon through shared abilities."
+    },
+    "settings": {
+      "title": "⚙️ Game Settings",
+      "intro": "When you create a new room, you can adjust the following settings using the following menu:",
+      "tryIt": "Try adjusting the settings!",
+      "timer": "<b>Timer:</b> Set the time limit for each guess.",
+      "showAbilities": "<b>Show Abilities:</b> Toggle this setting to display Pokémon abilities."
+    },
+    "mechanics": {
+      "title": "⚔️ Match Mechanics",
+      "turns": "Each player takes turns to name a Pokémon. The time limit for each guess is determined by the game settings.",
+      "sharedAbility": "Each Pokémon named must share at least one ability as the one previously named. For example, if the first Pokémon named is Pikachu, the second Pokémon must have <b>Static</b> or <b>Lightning Rod</b> as one of its abilities."
+    },
+    "limitations": {
+      "title": "📌 Limitations",
+      "abilityLimit": "Each ability can only be used up to 3 times across all players. This chip <chip/> tells you how many times an ability has been used.",
+      "evolutionLimit": "You can only name Pokémon from the same evolution line as the one previously named up to 3 times per match. This limit is per player."
+    },
+    "buttons": {
+      "playNow": "Play Now"
+    }
+  },
+  "pathFinder": {
+    "title": "Rules of Path Finder",
+    "objective": {
+      "title": "🔍 Objective",
+      "description": "In <strong>Path Finder</strong>, your goal is to form a chain of Pokémon that connects a given Start Pokémon to a Target Pokémon, where each Pokémon in the path shares an ability with the previous one."
+    },
+    "howToPlay": {
+      "title": "🔗 How to Play",
+      "steps": {
+        "given": "You are given a Start Pokémon and a Target Pokémon.",
+        "build": "Build a path of valid Pokémon where each Pokémon shares at least one ability with the previous Pokémon.",
+        "noReuse": "You cannot reuse any Pokémon in the same path.",
+        "shorter": "The shorter the path, the better!"
+      }
+    },
+    "example": {
+      "title": "🧪 Example",
+      "intro": "To connect <b>Treecko</b> to <b>Sunflora</b>:",
+      "explanation": "Both Treecko and Bulbasaur share the <b>Overgrow</b> ability, and both Bulbasaur and Sunflora share the <b>Chlorophyll</b> ability. This is a valid 2-step path."
+    },
+    "buttons": {
+      "playNow": "Play Now"
+    }
   }
 }

@@ -158,10 +158,13 @@ export const leaveRoom = (
   }
 
   room.timer && clearTimeout(room.timer);
-  ongoingBattles[roomId].players.forEach((id, index) => {
+  const leaverName =
+    room.displayNames[room.players.indexOf(socket.id)] ?? null;
+  ongoingBattles[roomId].players.forEach((id) => {
     if (id !== socket.id) {
-      const opponentName = room.displayNames[index] || "Opponent";
-      socket.to(id).emit("roomError", `${opponentName} left the battle!`);
+      socket
+        .to(id)
+        .emit("roomError", { code: "opponentLeft", opponentName: leaverName });
     }
     io.socketsLeave(roomId);
   });

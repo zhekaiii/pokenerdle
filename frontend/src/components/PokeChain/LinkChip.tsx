@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import clsx from "clsx";
 import { GitBranch, ShieldCheck, X } from "lucide-react";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { formatAbilityName } from "../../utils/formatters";
 import { Chip } from "../ui/Chip";
 
@@ -26,6 +27,7 @@ const LinkChip: React.FC<Props> = ({
   count = 0,
   ...props
 }) => {
+  const { t } = useTranslation("pokechain");
   const [frozenCount] = useState(count ?? 0);
   return (
     <Chip
@@ -39,7 +41,7 @@ const LinkChip: React.FC<Props> = ({
         <span className="tw:mx-1">
           {props.variant == "ability"
             ? formatAbilityName(props.abilityName)
-            : "Same evolution line"}
+            : t("linkChip.sameEvolutionLine")}
         </span>
         <div className="tw:flex">
           {Array.from({ length: reactive ? count : frozenCount }, (_, i) => (

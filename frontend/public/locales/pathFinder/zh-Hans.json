@@ -1,0 +1,23 @@
+{
+  "title": "路径寻找",
+  "description": "通过相同的特性把这些宝可梦连接起来，找出一条路径！",
+  "loading": "正在加载路径寻找挑战……",
+  "yourPath": "你的路径：",
+  "optimal": "达成了最短路径！",
+  "longerThanOptimal": "路径比最短路径更长",
+  "whichPokemon": "哪只宝可梦与{{pokemon}}拥有相同的特性？",
+  "connectToTarget": "↓ 连接到目标 ↓",
+  "clearPath": "清除路径",
+  "newChallenge": "新挑战",
+  "solved": {
+    "title": "谜题已解开！干得好！",
+    "timeTaken_other": "用时：{{count}} 秒",
+    "chainLength": "链长度：{{length}}",
+    "numGuesses": "猜测次数：{{guesses}}"
+  },
+  "errors": {
+    "noSharedAbility": "{{pokemon}}与{{previous}}没有相同的特性",
+    "fetchChallenge": "无法获取路径寻找挑战，请稍后再试。",
+    "fetchPokemon": "无法获取宝可梦，请稍后再试。"
+  }
+}

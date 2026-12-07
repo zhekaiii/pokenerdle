@@ -12,6 +12,7 @@ import { Link } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { HelpCircle, Plus, User, Users } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import api from "../../api";
 import { useSocket } from "../../hooks/useSocket";
 import LoadingDialog from "../recyclables/LoadingDialog";
@@ -28,6 +29,7 @@ enum TabValue {
 
 const MAX_ROOM_CODE_LENGTH = 8;
 const PokeChainLobby: React.FC = () => {
+  const { t } = useTranslation("pokechain");
   const socket = useSocket();
   const { setIsOpponentConnected } = usePokeChainContext();
   const [isConnecting, setIsConnecting] = useState(false);
@@ -85,7 +87,7 @@ const PokeChainLobby: React.FC = () => {
       >
         <Input
           className="tw:my-4 tw:w-full"
-          placeholder="Room Code"
+          placeholder={t("lobby.roomCodePlaceholder")}
           disabled={isConnecting}
           value={roomCodeInput}
           onChange={(e) =>
@@ -102,7 +104,7 @@ const PokeChainLobby: React.FC = () => {
         onClick={onClickJoin}
         className="tw:w-full"
       >
-        Join Room
+        {t("lobby.joinRoom")}
       </Button>
     </>
   );
@@ -119,12 +121,12 @@ const PokeChainLobby: React.FC = () => {
         disabled={isConnecting}
         onClick={() => onClickCreate()}
       >
-        Create Room
+        {t("lobby.createRoom")}
       </Button>
 
       <div className="tw:mt-4 tw:pt-4 tw:border-t-2">
         <p className="tw:text-sm tw:text-center tw:mb-3 tw:text-muted-foreground">
-          Or try the single player mode:
+          {t("lobby.singlePlayerPrompt")}
         </p>
         <Button
           variant="outline"
@@ -132,7 +134,7 @@ const PokeChainLobby: React.FC = () => {
           onClick={() => onClickCreate(true)}
         >
           <User className="tw:mr-2" />
-          Single Player Mode
+          {t("lobby.singlePlayerMode")}
         </Button>
       </div>
     </>
@@ -151,10 +153,9 @@ const PokeChainLobby: React.FC = () => {
         </Link>
       </Button>
       <CardHeader className="tw:text-center">
-        <CardTitle className="tw:text-2xl">PokéChain</CardTitle>
+        <CardTitle className="tw:text-2xl">{t("lobby.title")}</CardTitle>
         <CardDescription>
-          Take turns naming Pokémon that share abilities with the previous one -
-          can you outsmart your friends?
+          {t("lobby.tagline")}
         </CardDescription>
       </CardHeader>
 
@@ -162,10 +163,10 @@ const PokeChainLobby: React.FC = () => {
         <Tabs defaultValue={TabValue.JOIN}>
           <TabsList className="tw:w-full">
             <TabsTrigger value={TabValue.JOIN} className="tw:flex-1">
-              <Users className="tw:mr-2" /> Join Room
+              <Users className="tw:mr-2" /> {t("lobby.joinRoom")}
             </TabsTrigger>
             <TabsTrigger value={TabValue.CREATE} className="tw:flex-1">
-              <Plus className="tw:mr-2" /> Create Room
+              <Plus className="tw:mr-2" /> {t("lobby.createRoom")}
             </TabsTrigger>
           </TabsList>
           <TabsContent value={TabValue.JOIN}>{joinRoomSection}</TabsContent>

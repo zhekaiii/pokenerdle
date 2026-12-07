@@ -1,0 +1,82 @@
+{
+  "opponent": "对手",
+  "yourOpponent": "你的对手",
+  "lobby": {
+    "title": "宝可梦链",
+    "tagline": "轮流说出与上一只宝可梦拥有相同特性的宝可梦——你能智胜好友吗？",
+    "roomCodePlaceholder": "房间代码",
+    "joinRoom": "加入房间",
+    "createRoom": "创建房间",
+    "singlePlayerPrompt": "或者试试单人模式：",
+    "singlePlayerMode": "单人模式"
+  },
+  "waiting": {
+    "title": "正在等待对手加入房间\n{{roomCode}}",
+    "copyInviteLink": "复制邀请链接",
+    "copied": "已复制！"
+  },
+  "preparation": {
+    "youGoFirst": "你先开始",
+    "opponentGoesFirst": "{{name}} 先开始",
+    "close": "关闭",
+    "ready": "准备（{{seconds}}）",
+    "opponentReady": "{{name}} 已准备"
+  },
+  "settings": {
+    "title": "游戏设置",
+    "timePerTurn_other": "每回合时间：{{count}} 秒",
+    "showAbilities": "显示宝可梦特性",
+    "hideAbilities": "隐藏宝可梦特性",
+    "abilitiesShown": "对战中将显示宝可梦的特性",
+    "abilitiesHidden": "对战中将隐藏宝可梦的特性"
+  },
+  "header": {
+    "you": "你",
+    "points": "分",
+    "length": "长度：{{length}}"
+  },
+  "battle": {
+    "youGuessed": "你猜了<pokemon>{{pokemon}}</pokemon>",
+    "opponentGuessed": "{{name}} 猜了<pokemon>{{pokemon}}</pokemon>",
+    "reasons": {
+      "abilityLinkDepleted": {
+        "you": "你不能将同一个特性作为连接使用超过 {{max}} 次。",
+        "opponent": "{{name}} 不能将同一个特性作为连接使用超过 {{max}} 次。"
+      },
+      "evolutionLinkDepleted": {
+        "you": "你不能猜同一进化链的宝可梦超过 {{max}} 次。",
+        "opponent": "{{name}} 不能猜同一进化链的宝可梦超过 {{max}} 次。"
+      },
+      "noSharedAbility": "{{pokemon}}与上一只宝可梦没有相同的特性。"
+    },
+    "status": {
+      "guessAPokemon": "猜一只宝可梦！",
+      "youEndedGame": "你结束了游戏！",
+      "gameOver": "游戏结束！",
+      "yourTurn": "你的回合",
+      "opponentTurn": "{{name}} 的回合",
+      "youForfeited": "你认输了！",
+      "opponentForfeited": "{{name}} 认输了！",
+      "draw": "平局！",
+      "youWon": "你赢了！",
+      "opponentWon": "{{name}} 赢了！"
+    },
+    "forfeit": "认输",
+    "exit": "退出",
+    "confirmForfeitTitle": "确认认输",
+    "confirmExitTitle": "确认退出",
+    "confirmForfeitDescription": "你确定要认输吗？",
+    "confirmExitDescription": "你确定要退出游戏吗？",
+    "cancel": "取消",
+    "replay": "再玩一次",
+    "rematch": "再来一局",
+    "opponentWantsRematch": "{{name}} 想再来一局"
+  },
+  "linkChip": {
+    "sameEvolutionLine": "同一进化链"
+  },
+  "errors": {
+    "roomNotFound": "找不到房间",
+    "opponentLeft": "{{name}} 离开了对战！"
+  }
+}

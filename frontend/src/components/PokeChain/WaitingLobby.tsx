@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { debounce } from "es-toolkit";
 import { X } from "lucide-react";
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import classes from "./WaitingLobby.module.scss";
 
 interface Props {
@@ -10,7 +11,8 @@ interface Props {
 }
 
 const WaitingLobby: React.FC<Props> = ({ roomCode, exitRoom }) => {
-  const [buttonLabel, setButtonLabel] = useState("Copy invite link");
+  const { t } = useTranslation("pokechain");
+  const [isCopied, setIsCopied] = useState(false);
   const shareLink = useMemo(() => {
     if (import.meta.env.SSR) return "";
     const url = new URL(location.href);
@@ -21,14 +23,14 @@ const WaitingLobby: React.FC<Props> = ({ roomCode, exitRoom }) => {
   const resetButtonLabel = useMemo(
     () =>
       debounce(() => {
-        setButtonLabel("Copy invite link");
+        setIsCopied(false);
       }, 4000),
     []
   );
 
   const onClickButton = () => {
     navigator.clipboard.writeText(shareLink);
-    setButtonLabel("Copied!");
+    setIsCopied(true);
     resetButtonLabel();
   };
 
@@ -46,11 +48,10 @@ const WaitingLobby: React.FC<Props> = ({ roomCode, exitRoom }) => {
         <X />
       </Button>
       <span className={classes["WaitingLobby__CardTitle"]}>
-        Waiting for opponent to join room {"\n"}
-        {roomCode}
+        {t("waiting.title", { roomCode })}
       </span>
       <Button onClick={onClickButton} variant="secondary">
-        {buttonLabel}
+        {isCopied ? t("waiting.copied") : t("waiting.copyInviteLink")}
       </Button>
     </div>
   );

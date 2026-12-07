@@ -1,27 +1,12 @@
 import { BattleRoomSettings, PokemonWithAbilities } from "@pokenerdle/shared";
 import React, { createContext, ReactNode, useContext, useState } from "react";
 
-// Utility function to get opponent display name with fallback
+// Utility function to get opponent display name with a (translated) fallback
 export const getOpponentDisplayName = (
-  displayName?: string | null,
-  fallback = "Opponent"
+  displayName: string | null | undefined,
+  fallback: string
 ) => {
   return displayName?.trim() || fallback;
-};
-
-// Utility function to get opponent display name with "Your" prefix and fallback
-export const getYourOpponentDisplayName = (displayName?: string | null) => {
-  return displayName?.trim() ? displayName.trim() : "Your opponent";
-};
-
-// Utility function to get opponent display name with proper possessive form
-export const getOpponentDisplayNamePossessive = (
-  displayName?: string | null,
-  fallback = "Opponent"
-) => {
-  const name = displayName?.trim() || fallback;
-  // If name ends with 's', use just apostrophe; otherwise use apostrophe + s
-  return name.endsWith("s") ? `${name}'` : `${name}'s`;
 };
 
 interface PokeChainContextType {

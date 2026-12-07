@@ -7,6 +7,7 @@ import { PokemonWithAbilities } from "@pokenerdle/shared";
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";
 import React from "react";
+import { Trans, useTranslation } from "react-i18next";
 
 const BULBASAUR: PokemonWithAbilities = {
   id: 1,
@@ -77,44 +78,52 @@ const SUNFLORA: PokemonWithAbilities = {
   },
 };
 
+const HOW_TO_PLAY_STEPS = ["given", "build", "noReuse", "shorter"] as const;
+
 const PathFinderRules: React.FC = () => {
+  const { t } = useTranslation("rules");
   return (
     <Card>
       <CardHeader>
         <CardTitle className="tw:text-3xl tw:text-center">
-          Rules of Path Finder
+          {t("pathFinder.title")}
         </CardTitle>
       </CardHeader>
       <CardContent className="tw:space-y-6">
         <section>
-          <h2 className="tw:text-xl tw:font-semibold tw:mb-3">🔍 Objective</h2>
+          <h2 className="tw:text-xl tw:font-semibold tw:mb-3">
+            {t("pathFinder.objective.title")}
+          </h2>
           <p>
-            In <strong>Path Finder</strong>, your goal is to form a chain of
-            Pokémon that connects a given Start Pokémon to a Target Pokémon,
-            where each Pokémon in the path shares an ability with the previous
-            one.
+            <Trans
+              ns="rules"
+              i18nKey="pathFinder.objective.description"
+              components={{ strong: <strong /> }}
+            />
           </p>
         </section>
 
         <section>
           <h2 className="tw:text-xl tw:font-semibold tw:mb-3">
-            🔗 How to Play
+            {t("pathFinder.howToPlay.title")}
           </h2>
           <ol className="tw:list-decimal tw:ms-4 tw:space-y-2">
-            <li>You are given a Start Pokémon and a Target Pokémon.</li>
-            <li>
-              Build a path of valid Pokémon where each Pokémon shares at least
-              one ability with the previous Pokémon.
-            </li>
-            <li>You cannot reuse any Pokémon in the same path.</li>
-            <li>The shorter the path, the better!</li>
+            {HOW_TO_PLAY_STEPS.map((step) => (
+              <li key={step}>{t(`pathFinder.howToPlay.steps.${step}`)}</li>
+            ))}
           </ol>
         </section>
 
         <section>
-          <h2 className="tw:text-xl tw:font-semibold tw:mb-3">🧪 Example</h2>
+          <h2 className="tw:text-xl tw:font-semibold tw:mb-3">
+            {t("pathFinder.example.title")}
+          </h2>
           <p>
-            To connect <b>Treecko</b> to <b>Sunflora</b>:
+            <Trans
+              ns="rules"
+              i18nKey="pathFinder.example.intro"
+              components={{ b: <b /> }}
+            />
           </p>
           <div className={clsx("tw:mt-2", battleBoardClasses["BattleBoard"])}>
             <PokemonCard pokemon={TREECKO} showAbility />
@@ -128,14 +137,16 @@ const PathFinderRules: React.FC = () => {
             <PokemonCard pokemon={SUNFLORA} showAbility />
           </div>
           <p className="tw:mt-2">
-            Both Treecko and Bulbasaur share the <b>Overgrow</b> ability, and
-            both Bulbasaur and Sunflora share the <b>Chlorophyll</b> ability.
-            This is a valid 2-step path.
+            <Trans
+              ns="rules"
+              i18nKey="pathFinder.example.explanation"
+              components={{ b: <b /> }}
+            />
           </p>
         </section>
 
         <Button asChild className="tw:flex">
-          <Link to="/path-finder">Play Now</Link>
+          <Link to="/path-finder">{t("pathFinder.buttons.playNow")}</Link>
         </Button>
       </CardContent>
     </Card>
