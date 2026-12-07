@@ -1,0 +1,24 @@
+{
+  "title": "Path Finder",
+  "description": "Find a path between these Pokémon by connecting them through shared abilities!",
+  "loading": "Loading Path Finder Challenge...",
+  "yourPath": "Your Path:",
+  "optimal": "Shortest possible path achieved!",
+  "longerThanOptimal": "Path is longer than optimal",
+  "whichPokemon": "Which Pokémon shares an ability with {{pokemon}}?",
+  "connectToTarget": "↓ Connect to target ↓",
+  "clearPath": "Clear Path",
+  "newChallenge": "New Challenge",
+  "solved": {
+    "title": "Puzzle solved! Well done!",
+    "timeTaken_one": "Time taken: {{count}} second",
+    "timeTaken_other": "Time taken: {{count}} seconds",
+    "chainLength": "Chain length: {{length}}",
+    "numGuesses": "Number of guesses: {{guesses}}"
+  },
+  "errors": {
+    "noSharedAbility": "{{pokemon}} does not share an ability with {{previous}}",
+    "fetchChallenge": "Failed to fetch Path Finder challenge. Please try again later.",
+    "fetchPokemon": "Failed to fetch Pokémon. Please try again later."
+  }
+}

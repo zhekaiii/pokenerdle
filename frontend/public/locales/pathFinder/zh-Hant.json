@@ -1,0 +1,23 @@
+{
+  "title": "路徑尋找",
+  "description": "透過相同的特性把這些寶可夢連接起來，找出一條路徑！",
+  "loading": "正在載入路徑尋找挑戰……",
+  "yourPath": "你的路徑：",
+  "optimal": "達成了最短路徑！",
+  "longerThanOptimal": "路徑比最短路徑更長",
+  "whichPokemon": "哪隻寶可夢與{{pokemon}}擁有相同的特性？",
+  "connectToTarget": "↓ 連接到目標 ↓",
+  "clearPath": "清除路徑",
+  "newChallenge": "新挑戰",
+  "solved": {
+    "title": "謎題已解開！做得好！",
+    "timeTaken_other": "用時：{{count}} 秒",
+    "chainLength": "鏈長度：{{length}}",
+    "numGuesses": "猜測次數：{{guesses}}"
+  },
+  "errors": {
+    "noSharedAbility": "{{pokemon}}與{{previous}}沒有相同的特性",
+    "fetchChallenge": "無法取得路徑尋找挑戰，請稍後再試。",
+    "fetchPokemon": "無法取得寶可夢，請稍後再試。"
+  }
+}

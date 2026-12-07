@@ -2,9 +2,11 @@ import { displayNameAtom } from "@/pages/Settings";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useSocket } from "../../hooks/useSocket";
 import {
+  getOpponentDisplayName,
   PokeChainContextProvider,
   usePokeChainContext,
 } from "./context/PokeChainContext";
@@ -13,6 +15,7 @@ import PokeChainLobby from "./PokeChainLobby";
 import WaitingLobby from "./WaitingLobby";
 
 const PokeChain: React.FC = () => {
+  const { t } = useTranslation("pokechain");
   const socket = useSocket();
   const {
     roomCode,
@@ -47,10 +50,16 @@ const PokeChain: React.FC = () => {
     socket.on("disconnect", () => {
       setRoomCode("");
     });
-    socket.on("roomError", (error: string) => {
+    socket.on("roomError", (error) => {
       console.error(error);
       setRoomCode("");
-      toast.error(error.toString());
+      toast.error(
+        error.code === "opponentLeft"
+          ? t("errors.opponentLeft", {
+              name: getOpponentDisplayName(error.opponentName, t("opponent")),
+            })
+          : t("errors.roomNotFound"),
+      );
       navigate({ to: ".", replace: true });
     });
     socket.on("opponentJoined", (displayName: string | null) => {
@@ -64,7 +73,7 @@ const PokeChain: React.FC = () => {
       socket.off("roomError");
       socket.off("opponentJoined");
     };
-  }, [navigate, socket]);
+  }, [navigate, socket, t]);
 
   useEffect(() => {
     const roomCode = searchParams.roomCode;

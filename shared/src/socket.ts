@@ -2,13 +2,17 @@ import { BattleRoomSettings, ForfeitInfo } from "./battle.js";
 import { WrongAnswerReason } from "./index.js";
 import { PokemonNamesResponse, PokemonWithAbilities } from "./pokemon.js";
 
+export type RoomError =
+  | { code: "roomNotFound" }
+  | { code: "opponentLeft"; opponentName: string | null };
+
 export interface ServerToClientEvents {
   roomCode: (
     roomCode: string,
     settings: BattleRoomSettings,
     isSinglePlayer?: boolean
   ) => void;
-  roomError: (error: string) => void;
+  roomError: (error: RoomError) => void;
   opponentJoined: (displayName: string | null) => void;
   wrongAnswer: (data: {
     pokemonId: number;

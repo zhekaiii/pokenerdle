@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/Button";
 import React, { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSocket } from "../../hooks/useSocket";
 import classes from "./GamePreparation.module.scss";
 import GameSettings from "./GameSettings";
 import {
   getOpponentDisplayName,
-  getYourOpponentDisplayName,
   usePokeChainContext,
 } from "./context/PokeChainContext";
 
@@ -15,6 +15,7 @@ interface Props {
 }
 
 const GamePreparation: React.FC<Props> = ({ isGoingFirst, exitRoom }) => {
+  const { t } = useTranslation("pokechain");
   const socket = useSocket();
   const { settings, isSinglePlayer, opponentDisplayName } =
     usePokeChainContext();
@@ -58,9 +59,13 @@ const GamePreparation: React.FC<Props> = ({ isGoingFirst, exitRoom }) => {
       {!isSinglePlayer && isGoingFirst !== undefined && (
         <div>
           {isGoingFirst
-            ? "You"
-            : getYourOpponentDisplayName(opponentDisplayName)}{" "}
-          will go first
+            ? t("preparation.youGoFirst")
+            : t("preparation.opponentGoesFirst", {
+                name: getOpponentDisplayName(
+                  opponentDisplayName,
+                  t("yourOpponent"),
+                ),
+              })}
         </div>
       )}
 
@@ -72,7 +77,7 @@ const GamePreparation: React.FC<Props> = ({ isGoingFirst, exitRoom }) => {
           onClick={exitRoom}
           variant="secondary"
         >
-          Close
+          {t("preparation.close")}
         </Button>
         <div className="tw:flex tw:flex-col tw:text-center">
           <Button
@@ -80,11 +85,13 @@ const GamePreparation: React.FC<Props> = ({ isGoingFirst, exitRoom }) => {
             onClick={onReady}
             disabled={isReady}
           >
-            Ready ({secondsLeft})
+            {t("preparation.ready", { seconds: secondsLeft })}
           </Button>
           {isOpponentReady && (
             <small className="tw:mt-2">
-              {getOpponentDisplayName(opponentDisplayName)} is ready
+              {t("preparation.opponentReady", {
+                name: getOpponentDisplayName(opponentDisplayName, t("opponent")),
+              })}
             </small>
           )}
         </div>

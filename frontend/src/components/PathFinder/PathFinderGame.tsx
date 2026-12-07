@@ -11,6 +11,7 @@ import { Link, useLoaderData } from "@tanstack/react-router";
 import { CheckCircle, HelpCircle, RefreshCw, Target } from "lucide-react";
 import posthog from "posthog-js";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import api from "../../api";
 import LoadingDialog from "../recyclables/LoadingDialog";
@@ -27,6 +28,7 @@ import PathBoard from "./PathBoard";
 import { useEventTracking } from "./hooks/useEventTracking";
 
 const PathFinderGame: React.FC = () => {
+  const { t } = useTranslation("pathFinder");
   const initialChallenge: PathFinderResponse = useLoaderData({
     from: "/path-finder",
   });
@@ -74,9 +76,7 @@ const PathFinderGame: React.FC = () => {
       setStartTime(Date.now());
     } catch (error) {
       console.error("Error fetching Path Finder challenge:", error);
-      toast.error(
-        "Failed to fetch Path Finder challenge. Please try again later.",
-      );
+      toast.error(t("errors.fetchChallenge"));
     } finally {
       setIsLoading(false);
     }
@@ -91,10 +91,12 @@ const PathFinderGame: React.FC = () => {
       const timeTaken = Date.now() - startTime;
       toast.success(
         <div>
-          <div>Puzzle solved! Well done!</div>
-          <div>Time taken: {Math.floor(timeTaken / 1000)} seconds</div>
-          <div>Chain length: {fullPath.length}</div>
-          <div>Number of guesses: {numGuesses}</div>
+          <div>{t("solved.title")}</div>
+          <div>
+            {t("solved.timeTaken", { count: Math.floor(timeTaken / 1000) })}
+          </div>
+          <div>{t("solved.chainLength", { length: fullPath.length })}</div>
+          <div>{t("solved.numGuesses", { guesses: numGuesses })}</div>
         </div>,
       );
       posthog.capture("pathfinder_solved", {
@@ -128,18 +130,18 @@ const PathFinderGame: React.FC = () => {
       );
       if (!isAbilityShared) {
         toast.error(
-          `${
-            pokemonName?.name || pokemonName?.speciesName
-          } does not share an ability with ${
-            previousPokemonName?.name || previousPokemonName?.speciesName
-          }`,
+          t("errors.noSharedAbility", {
+            pokemon: pokemonName?.name || pokemonName?.speciesName,
+            previous:
+              previousPokemonName?.name || previousPokemonName?.speciesName,
+          }),
         );
         return;
       }
       setPath([...path, pokemonWithAbilities]);
     } catch (error) {
       console.error("Error fetching Pokemon:", error);
-      toast.error("Failed to fetch Pokemon. Please try again later.");
+      toast.error(t("errors.fetchPokemon"));
     } finally {
       setIsLoading(false);
       setInput("");
@@ -156,7 +158,7 @@ const PathFinderGame: React.FC = () => {
     return (
       <Card className="tw:max-w-lg tw:mx-auto tw:mt-8">
         <CardContent className="tw:p-8 tw:text-center">
-          <p>Loading Path Finder Challenge...</p>
+          <p>{t("loading")}</p>
         </CardContent>
       </Card>
     );
@@ -179,11 +181,10 @@ const PathFinderGame: React.FC = () => {
           <CardHeader className="tw:text-center">
             <CardTitle className="tw:text-3xl tw:flex tw:items-center tw:justify-center tw:gap-2">
               <Target className="tw:text-primary" />
-              Path Finder
+              {t("title")}
             </CardTitle>
             <CardDescription>
-              Find a path between these Pokémon by connecting them through
-              shared abilities!
+              {t("description")}
             </CardDescription>
           </CardHeader>
 
@@ -193,7 +194,7 @@ const PathFinderGame: React.FC = () => {
               {/* Visual Path Display - BattleBoard Style */}
               <div className="tw:mb-4">
                 <p className="tw:text-sm tw:text-muted-foreground tw:mb-4 tw:text-center">
-                  Your Path:
+                  {t("yourPath")}
                 </p>
                 <div className="tw:flex tw:justify-center">
                   <PathBoard
@@ -211,8 +212,8 @@ const PathFinderGame: React.FC = () => {
                       <CheckCircle size={16} className="tw:me-2" />
                       <span className="tw:text-sm">
                         {isPathOptimal
-                          ? "Shortest possible path achieved!"
-                          : "Path is longer than optimal"}
+                          ? t("optimal")
+                          : t("longerThanOptimal")}
                       </span>
                     </div>
                   </div>
@@ -223,8 +224,10 @@ const PathFinderGame: React.FC = () => {
               {!isPuzzleSolved && (
                 <div className="tw:space-y-2">
                   <label className="tw:text-sm tw:font-medium">
-                    Which Pokémon shares an ability with{" "}
-                    {lastPokemonName?.name || lastPokemonName?.speciesName}?
+                    {t("whichPokemon", {
+                      pokemon:
+                        lastPokemonName?.name || lastPokemonName?.speciesName,
+                    })}
                   </label>
                   <PokemonCombobox
                     input={input}
@@ -249,14 +252,14 @@ const PathFinderGame: React.FC = () => {
                 }}
                 disabled={isPuzzleSolved || path.length === 0}
               >
-                Clear Path
+                {t("clearPath")}
               </Button>
               <Button
                 onClick={fetchChallenge}
                 className="tw:flex tw:items-center tw:gap-2"
               >
                 <RefreshCw size={16} />
-                New Challenge
+                {t("newChallenge")}
               </Button>
             </div>
           </CardContent>

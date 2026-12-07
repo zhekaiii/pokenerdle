@@ -14,6 +14,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useImmer } from "use-immer";
 import api from "../../api";
@@ -44,8 +45,6 @@ import GameHeader from "./GameHeader";
 import LinkChip from "./LinkChip";
 import {
   getOpponentDisplayName,
-  getOpponentDisplayNamePossessive,
-  getYourOpponentDisplayName,
   usePokeChainContext,
 } from "./context/PokeChainContext";
 
@@ -62,6 +61,7 @@ const BattleScreen: React.FC<Props> = ({
   goBackToPreparation,
   exitRoom,
 }) => {
+  const { t } = useTranslation("pokechain");
   const socket = useSocket();
   const {
     roomCode,
@@ -242,28 +242,40 @@ const BattleScreen: React.FC<Props> = ({
     );
     socket.on("wrongAnswer", ({ pokemonId, points, player, reason }) => {
       const isPlayersTurn = player === socket.id;
-      const pronoun = isPlayersTurn
-        ? "You"
-        : getYourOpponentDisplayName(opponentDisplayName);
+      const subject = isPlayersTurn ? "you" : "opponent";
+      const name = getOpponentDisplayName(
+        opponentDisplayName,
+        t("yourOpponent"),
+      );
       const pokemonName =
         pokemonId != undefined
           ? pokemonNames[pokemonId]?.name ||
             pokemonNames[pokemonId]?.speciesName
           : undefined;
       toast.error(
-        <>
-          {pronoun} guessed <span className="tw:capitalize">{pokemonName}</span>
-        </>,
+        <Trans
+          t={t}
+          i18nKey={
+            isPlayersTurn ? "battle.youGuessed" : "battle.opponentGuessed"
+          }
+          values={{ name, pokemon: pokemonName }}
+          components={{ pokemon: <span className="tw:capitalize" /> }}
+        />,
         {
-          description: `
-              ${
-                reason === WrongAnswerReason.AbilityLinkDepleted
-                  ? `${pronoun} cannot use the same ability as a link more than ${MAX_LINKS} times.`
-                  : reason === WrongAnswerReason.EvolutionLinkDepleted
-                    ? `${pronoun} cannot guess Pokémon in the same evolution chain more than ${MAX_LINKS} times.`
-                    : `${pokemonName} does not share an ability with the previous Pokémon.`
-              }
-            `,
+          description:
+            reason === WrongAnswerReason.AbilityLinkDepleted
+              ? t(`battle.reasons.abilityLinkDepleted.${subject}`, {
+                  name,
+                  max: MAX_LINKS,
+                })
+              : reason === WrongAnswerReason.EvolutionLinkDepleted
+                ? t(`battle.reasons.evolutionLinkDepleted.${subject}`, {
+                    name,
+                    max: MAX_LINKS,
+                  })
+                : t("battle.reasons.noSharedAbility", {
+                    pokemon: pokemonName,
+                  }),
         },
       );
       if (isPlayersTurn) {
@@ -315,35 +327,42 @@ const BattleScreen: React.FC<Props> = ({
       socket.off("canMove");
       socket.off("gameEnd");
     };
-  }, [socket, goBackToPreparation, pokemons]);
+  }, [socket, goBackToPreparation, pokemons, t]);
 
   const alertMessage = useMemo(() => {
     if (isSinglePlayer) {
       if (!isGameEnded) {
-        return "Guess a Pokémon!";
+        return t("battle.status.guessAPokemon");
       }
       if (forfeitInfo?.forfeit) {
-        return "You ended the game!";
+        return t("battle.status.youEndedGame");
       }
-      return "Game Over!";
+      return t("battle.status.gameOver");
     }
     if (!isGameEnded) {
       return isPlayersTurn
-        ? "Your turn"
-        : `${getOpponentDisplayNamePossessive(opponentDisplayName)} turn`;
+        ? t("battle.status.yourTurn")
+        : t("battle.status.opponentTurn", {
+            name: getOpponentDisplayName(opponentDisplayName, t("opponent")),
+          });
     }
+    const yourOpponent = getOpponentDisplayName(
+      opponentDisplayName,
+      t("yourOpponent"),
+    );
     if (forfeitInfo?.forfeit) {
       return forfeitInfo.forfeitedBy === socket.id
-        ? "You forfeited the match!"
-        : `${getYourOpponentDisplayName(opponentDisplayName)} forfeited!`;
+        ? t("battle.status.youForfeited")
+        : t("battle.status.opponentForfeited", { name: yourOpponent });
     }
     if (isDraw) {
-      return "It's a draw!";
+      return t("battle.status.draw");
     }
-    return `${
-      hasWon ? "You" : getYourOpponentDisplayName(opponentDisplayName)
-    } won!`;
+    return hasWon
+      ? t("battle.status.youWon")
+      : t("battle.status.opponentWon", { name: yourOpponent });
   }, [
+    t,
     isSinglePlayer,
     isGameEnded,
     forfeitInfo,
@@ -402,28 +421,30 @@ const BattleScreen: React.FC<Props> = ({
                   size="sm"
                   className="tw:absolute tw:top-2 tw:end-0"
                 >
-                  {isSinglePlayer ? "Exit" : "Forfeit"}
+                  {isSinglePlayer ? t("battle.exit") : t("battle.forfeit")}
                 </Button>
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
                   <AlertDialogTitle>
-                    Confirm {isSinglePlayer ? "Exit" : "Forfeit"}
+                    {isSinglePlayer
+                      ? t("battle.confirmExitTitle")
+                      : t("battle.confirmForfeitTitle")}
                   </AlertDialogTitle>
                   <AlertDialogDescription>
-                    Are you sure you want to{" "}
-                    {isSinglePlayer ? "exit" : "forfeit"} the{" "}
-                    {isSinglePlayer ? "game" : "match"}?
+                    {isSinglePlayer
+                      ? t("battle.confirmExitDescription")
+                      : t("battle.confirmForfeitDescription")}
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogCancel>{t("battle.cancel")}</AlertDialogCancel>
                   <AlertDialogAction
                     onClick={() => {
                       socket.emit("forfeit");
                     }}
                   >
-                    {isSinglePlayer ? "Exit" : "Forfeit"}
+                    {isSinglePlayer ? t("battle.exit") : t("battle.forfeit")}
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -434,7 +455,7 @@ const BattleScreen: React.FC<Props> = ({
       {isGameEnded && (
         <div className="tw:flex tw:items-start tw:gap-4 tw:mb-4">
           <Button variant="destructive" onClick={exitRoom}>
-            <LogOut /> Exit
+            <LogOut /> {t("battle.exit")}
           </Button>
           <div className="tw:flex tw:flex-col tw:items-center tw:gap-2 tw:grow">
             <Button
@@ -442,12 +463,18 @@ const BattleScreen: React.FC<Props> = ({
               onClick={onRematch}
               disabled={rematch}
             >
-              <RefreshCw /> {isSinglePlayer ? "Replay" : "Rematch"}{" "}
+              <RefreshCw />{" "}
+              {isSinglePlayer ? t("battle.replay") : t("battle.rematch")}{" "}
               {rematchTimer > 0 && `(${rematchTimer})`}
             </Button>
             {opponentRematch && (
               <small>
-                {getOpponentDisplayName(opponentDisplayName)} wants a rematch
+                {t("battle.opponentWantsRematch", {
+                  name: getOpponentDisplayName(
+                    opponentDisplayName,
+                    t("opponent"),
+                  ),
+                })}
               </small>
             )}
           </div>

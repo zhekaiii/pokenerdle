@@ -1,0 +1,83 @@
+{
+  "opponent": "Opponent",
+  "yourOpponent": "Your opponent",
+  "lobby": {
+    "title": "PokéChain",
+    "tagline": "Take turns naming Pokémon that share abilities with the previous one - can you outsmart your friends?",
+    "roomCodePlaceholder": "Room Code",
+    "joinRoom": "Join Room",
+    "createRoom": "Create Room",
+    "singlePlayerPrompt": "Or try the single player mode:",
+    "singlePlayerMode": "Single Player Mode"
+  },
+  "waiting": {
+    "title": "Waiting for opponent to join room\n{{roomCode}}",
+    "copyInviteLink": "Copy invite link",
+    "copied": "Copied!"
+  },
+  "preparation": {
+    "youGoFirst": "You will go first",
+    "opponentGoesFirst": "{{name}} will go first",
+    "close": "Close",
+    "ready": "Ready ({{seconds}})",
+    "opponentReady": "{{name}} is ready"
+  },
+  "settings": {
+    "title": "Game Settings",
+    "timePerTurn_one": "Time per turn: {{count}} second",
+    "timePerTurn_other": "Time per turn: {{count}} seconds",
+    "showAbilities": "Show Pokémon abilities",
+    "hideAbilities": "Hide Pokémon abilities",
+    "abilitiesShown": "Abilities of Pokémon during the battle will be shown",
+    "abilitiesHidden": "Abilities of Pokémon during the battle will be hidden"
+  },
+  "header": {
+    "you": "You",
+    "points": "points",
+    "length": "Length: {{length}}"
+  },
+  "battle": {
+    "youGuessed": "You guessed <pokemon>{{pokemon}}</pokemon>",
+    "opponentGuessed": "{{name}} guessed <pokemon>{{pokemon}}</pokemon>",
+    "reasons": {
+      "abilityLinkDepleted": {
+        "you": "You cannot use the same ability as a link more than {{max}} times.",
+        "opponent": "{{name}} cannot use the same ability as a link more than {{max}} times."
+      },
+      "evolutionLinkDepleted": {
+        "you": "You cannot guess Pokémon in the same evolution chain more than {{max}} times.",
+        "opponent": "{{name}} cannot guess Pokémon in the same evolution chain more than {{max}} times."
+      },
+      "noSharedAbility": "{{pokemon}} does not share an ability with the previous Pokémon."
+    },
+    "status": {
+      "guessAPokemon": "Guess a Pokémon!",
+      "youEndedGame": "You ended the game!",
+      "gameOver": "Game Over!",
+      "yourTurn": "Your turn",
+      "opponentTurn": "{{name}}'s turn",
+      "youForfeited": "You forfeited the match!",
+      "opponentForfeited": "{{name}} forfeited!",
+      "draw": "It's a draw!",
+      "youWon": "You won!",
+      "opponentWon": "{{name}} won!"
+    },
+    "forfeit": "Forfeit",
+    "exit": "Exit",
+    "confirmForfeitTitle": "Confirm Forfeit",
+    "confirmExitTitle": "Confirm Exit",
+    "confirmForfeitDescription": "Are you sure you want to forfeit the match?",
+    "confirmExitDescription": "Are you sure you want to exit the game?",
+    "cancel": "Cancel",
+    "replay": "Replay",
+    "rematch": "Rematch",
+    "opponentWantsRematch": "{{name}} wants a rematch"
+  },
+  "linkChip": {
+    "sameEvolutionLine": "Same evolution line"
+  },
+  "errors": {
+    "roomNotFound": "Room not found",
+    "opponentLeft": "{{name}} left the battle!"
+  }
+}

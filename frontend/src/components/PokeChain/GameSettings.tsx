@@ -1,6 +1,7 @@
 import { BattleRoomSettings } from "@pokenerdle/shared";
 import { Clock4, Settings } from "lucide-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/Card";
 import { Label } from "../ui/Label";
 import { Slider } from "../ui/Slider";
@@ -21,19 +22,20 @@ const GameSettings: React.FC<Props> = ({
   setTimer,
   setShowAbility,
 }) => {
+  const { t } = useTranslation("pokechain");
   return (
     <Card className="tw:max-w-full">
       <CardHeader>
         <CardTitle>
           <Settings className="tw:mr-2 tw:inline" />
-          Game Settings
+          {t("settings.title")}
         </CardTitle>
       </CardHeader>
       <CardContent className={classes.GameSettings__Content}>
         <div>
           <Label>
             <Clock4 className="tw:mr-2  tw:inline" />
-            Time per turn: {settings.timer} seconds
+            {t("settings.timePerTurn", { count: settings.timer })}
           </Label>
           {setTimer && (
             <Slider
@@ -50,12 +52,14 @@ const GameSettings: React.FC<Props> = ({
         <div className="tw:flex tw:items-center tw:justify-between">
           <Label htmlFor="showAbility">
             <div>
-              {!setShowAbility && !settings.showAbility ? "Hide" : "Show"}{" "}
-              Pokémon abilities
+              {!setShowAbility && !settings.showAbility
+                ? t("settings.hideAbilities")
+                : t("settings.showAbilities")}
             </div>
             <small className="tw:text-muted-foreground">
-              Abilities of Pokémon during the battle will be{" "}
-              {settings.showAbility ? "shown" : "hidden"}
+              {settings.showAbility
+                ? t("settings.abilitiesShown")
+                : t("settings.abilitiesHidden")}
             </small>
           </Label>
           {setShowAbility && (

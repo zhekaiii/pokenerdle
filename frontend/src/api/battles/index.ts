@@ -3,6 +3,7 @@ import {
   BattleRoomSettings,
   PokemonNamesResponse,
   PokemonWithAbilities,
+  RoomError,
 } from "@pokenerdle/shared";
 import { AxiosInstance } from "axios";
 
@@ -11,13 +12,13 @@ export default (axiosInstance: AxiosInstance) => ({
     socket: PokeNerdleSocket,
     onRoomReady: (roomCode: string, settings?: BattleRoomSettings) => void,
     setIsOpponentJoined: (value: boolean) => void,
-    onError: (error: string | null) => void
+    onError: (error: RoomError | null) => void
   ) => {
     socket.on("roomCode", onRoomReady);
     socket.on("disconnect", () => {
       onRoomReady("");
     });
-    socket.on("roomError", (error: string) => {
+    socket.on("roomError", (error) => {
       console.error(error);
       onRoomReady("");
       onError(error);

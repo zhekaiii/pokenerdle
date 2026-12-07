@@ -1,5 +1,6 @@
 import { PokemonWithAbilities } from "@pokenerdle/shared";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { getSharedAbilities } from "../../utils/pokeChainUtils";
 import battleBoardClasses from "../PokeChain/BattleBoard.module.scss";
 import LinkChip from "../PokeChain/LinkChip";
@@ -18,6 +19,7 @@ const PathBoard: React.FC<Props> = ({
   pathPokemon,
   onRemove,
 }) => {
+  const { t } = useTranslation("pathFinder");
   // Build the complete path: start -> path pokemon -> end
   const completePath = [startPokemon, ...pathPokemon, endPokemon];
   const isPathComplete =
@@ -57,7 +59,7 @@ const PathBoard: React.FC<Props> = ({
 
               {!isPathComplete && index === completePath.length - 2 && (
                 <div className="tw:text-xs tw:bg-primary tw:text-primary-foreground tw:px-2 tw:py-1 tw:rounded tw:self-center">
-                  ↓ Connect to target ↓
+                  {t("connectToTarget")}
                 </div>
               )}
 
