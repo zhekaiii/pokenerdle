@@ -2,6 +2,7 @@ import { Content } from "@radix-ui/react-dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { LoaderCircle } from "lucide-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogDescription,
@@ -15,13 +16,12 @@ interface Props {
 }
 
 const LoadingDialog: React.FC<Props> = ({ open }) => {
+  const { t } = useTranslation("common");
   return (
     <Dialog open={open}>
       <VisuallyHidden>
-        <DialogTitle>Loading...</DialogTitle>
-        <DialogDescription>
-          Please wait while we load the content.
-        </DialogDescription>
+        <DialogTitle>{t("loadingDialog.title")}</DialogTitle>
+        <DialogDescription>{t("loadingDialog.description")}</DialogDescription>
       </VisuallyHidden>
       <DialogPortal>
         <DialogOverlay />

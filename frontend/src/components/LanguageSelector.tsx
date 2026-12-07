@@ -22,11 +22,11 @@ const languages = [
 ];
 
 export const LanguageDropdownSelector: React.FC = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   return (
     <Select value={i18n.language} onValueChange={i18n.changeLanguage}>
       <SelectTrigger>
-        <SelectValue placeholder="Select a language" />
+        <SelectValue placeholder={t("selectLanguage")} />
       </SelectTrigger>
       <SelectContent>
         {languages.map((language) => (
@@ -34,7 +34,7 @@ export const LanguageDropdownSelector: React.FC = () => {
             {language.name}
             {language.beta && (
               <span className="tw:text-xs tw:text-muted-foreground tw:ms-auto">
-                Beta
+                {t("common:beta")}
               </span>
             )}
           </SelectItem>
@@ -67,7 +67,7 @@ export const LanguageDropdownSubmenu: React.FC = () => {
             {language.name}
             {language.beta && (
               <span className="tw:text-xs tw:text-muted-foreground tw:ms-auto">
-                Beta
+                {t("common:beta")}
               </span>
             )}
           </DropdownMenuItem>

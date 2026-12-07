@@ -3,10 +3,11 @@ import DailyChallengeRules from "../../pages/HowToPlay/DailyChallengeRules";
 
 export const Route = createFileRoute("/how-to-play/daily")({
   component: DailyChallengeRules,
-  head: () => ({
-    meta: [
-      { title: "Daily Challenge Rules – PokéNerdle" },
-      { property: "og:title", content: "Daily Challenge Rules – PokéNerdle" },
-    ],
-  }),
+  head: async ({ match }) => {
+    await match.context.i18n.loadNamespaces("metadata");
+    const title = match.context.i18n.t("metadata:title.rulesDaily");
+    return {
+      meta: [{ title }, { property: "og:title", content: title }],
+    };
+  },
 });

@@ -25,7 +25,7 @@ export const displayNameAtom = atomWithStorage("display-name", "", undefined, {
 });
 
 const Settings: React.FC = () => {
-  const { t } = useTranslation("settings");
+  const { t } = useTranslation(["settings", "nav"]);
   const { user, isAuthenticated, signOut } = useAuth();
   const [theme, setTheme] = useAtom(themeAtom);
   const [storedDisplayName, setStoredDisplayName] = useAtom(displayNameAtom);
@@ -160,7 +160,7 @@ const Settings: React.FC = () => {
                   key={themeValue}
                   value={themeValue}
                 >
-                  {themeValue}
+                  {t(`nav:${themeValue}`)}
                 </TabsTrigger>
               ))}
             </TabsList>

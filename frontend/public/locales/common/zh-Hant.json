@@ -5,5 +5,21 @@
     "privacyPolicy": "隱私政策",
     "termsOfService": "服務條款",
     "reportBug": "回報錯誤"
-  }
+  },
+  "errorPage": {
+    "title": "哎呀！出了點問題。",
+    "description": "很抱歉給你帶來不便。請嘗試重新整理頁面或返回首頁。",
+    "showError": "顯示錯誤",
+    "hideError": "隱藏錯誤",
+    "home": "首頁"
+  },
+  "loadingDialog": {
+    "title": "載入中...",
+    "description": "正在載入內容，請稍候。"
+  },
+  "previousSlide": "上一張",
+  "nextSlide": "下一張",
+  "pokemonCombobox": "寶可夢選擇框",
+  "selectLanguage": "選擇語言",
+  "beta": "測試版"
 }
