@@ -90,7 +90,7 @@ const buildCells = (
 };
 
 const CalendarArchivePage: React.FC = () => {
-  const { t } = useTranslation("daily");
+  const { t, i18n } = useTranslation("daily");
   const { getPokemonIcon } = usePokemonIcons();
   const pokemonNames = usePokemonNames();
   const { isAuthenticated, loading: authLoading } = useAuth();
@@ -183,9 +183,9 @@ const CalendarArchivePage: React.FC = () => {
     () =>
       Array.from({ length: 7 }, (_, i) => {
         const d = new Date(2024, 0, 7 + i); // Jan 7 2024 was Sunday
-        return format(d, "EEEEE");
+        return d.toLocaleDateString(i18n.language, { weekday: "narrow" });
       }),
-    [],
+    [i18n.language],
   );
 
   return (
@@ -204,7 +204,10 @@ const CalendarArchivePage: React.FC = () => {
           <ChevronLeft />
         </button>
         <div className={classes.MonthLabel}>
-          {format(viewMonth, "MMMM yyyy")}
+          {viewMonth.toLocaleDateString(i18n.language, {
+            month: "long",
+            year: "numeric",
+          })}
         </div>
         <button
           type="button"
@@ -334,7 +337,7 @@ const SelectedPreview: React.FC<PreviewProps> = ({
   pokemonName,
   spriteUrl,
 }) => {
-  const { t } = useTranslation("daily");
+  const { t, i18n } = useTranslation("daily");
 
   if (!selectedDate || status === null || status === "disabled") {
     return (
@@ -345,7 +348,10 @@ const SelectedPreview: React.FC<PreviewProps> = ({
   }
 
   const challengeNumber = getChallengeNumber(selectedDate);
-  const dateLabel = format(new Date(selectedDate), "MMM d");
+  const dateLabel = new Date(selectedDate).toLocaleDateString(i18n.language, {
+    month: "short",
+    day: "numeric",
+  });
   const subLabel = `${dateLabel} · ${t("archive.preview.challengeNumber", {
     number: challengeNumber,
   })}`;

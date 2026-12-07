@@ -4,6 +4,7 @@ import { QUERY_KEY } from "@/lib/query";
 import { resolveSpriteUrl } from "@/utils/pokemonSprites";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 interface PokemonRevealProps {
   pokemonId: number;
@@ -14,6 +15,7 @@ const PokemonReveal: React.FC<PokemonRevealProps> = ({
   pokemonId,
   accuracyPercent,
 }) => {
+  const { t } = useTranslation("statGuesser");
   const pokemonNames = usePokemonNames();
   const entry = pokemonNames[pokemonId];
   const displayName = entry?.name || entry?.speciesName || `#${pokemonId}`;
@@ -60,7 +62,7 @@ const PokemonReveal: React.FC<PokemonRevealProps> = ({
               <>
                 <span>⋅</span>
                 <span className="tw:font-semibold tw:tabular-nums">
-                  Accuracy: {accuracyPercent}%
+                  {t("result.accuracyLabel", { percent: accuracyPercent })}
                 </span>
               </>
             )}

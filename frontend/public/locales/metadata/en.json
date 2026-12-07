@@ -5,7 +5,12 @@
     "archive": "Past Challenges – PokéNerdle",
     "statGuesser": "Stat Guesser – PokéNerdle",
     "pokechain": "PokéChain – PokéNerdle",
-    "pathFinder": "Path Finder – PokéNerdle"
+    "pathFinder": "Path Finder – PokéNerdle",
+    "settings": "Settings – PokéNerdle",
+    "rulesDaily": "Daily Challenge Rules – PokéNerdle",
+    "rulesPokechain": "PokéChain Rules – PokéNerdle",
+    "rulesPathFinder": "Path Finder Rules – PokéNerdle",
+    "rulesStatGuesser": "Stat Guesser Rules – PokéNerdle"
   },
   "description": {
     "root": "PokéNerdle is a Pokémon-themed web game packed with fun, challenge, and evolving game modes. Play solo or with friends and prove you're a true Pokénerd!",

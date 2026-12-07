@@ -3,10 +3,11 @@ import Settings from "../pages/Settings";
 
 export const Route = createFileRoute("/settings")({
   component: Settings,
-  head: () => ({
-    meta: [
-      { title: "Settings – PokéNerdle" },
-      { property: "og:title", content: "Settings – PokéNerdle" },
-    ],
-  }),
+  head: async ({ match }) => {
+    await match.context.i18n.loadNamespaces("metadata");
+    const title = match.context.i18n.t("metadata:title.settings");
+    return {
+      meta: [{ title }, { property: "og:title", content: title }],
+    };
+  },
 });

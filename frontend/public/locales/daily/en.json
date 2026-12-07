@@ -160,5 +160,16 @@
       "attempts_one": "{{count}}/{{total}} attempt",
       "attempts_other": "{{count}}/{{total}} attempts"
     }
+  },
+  "statsDialog": {
+    "title": "Your Daily Challenge Stats",
+    "loading": "Loading your stats...",
+    "streakActive": "🔥 Keep it going!",
+    "streakStart": "💪 Start your streak today!",
+    "bestStreak": "Best Streak",
+    "personalRecord": "🏆 Personal record!",
+    "guessDistribution": "Guess Distribution",
+    "averageGuesses": "Average Guesses: {{value}}",
+    "empty": "No games played yet. Start your PokéNerdle journey today!"
   }
 }

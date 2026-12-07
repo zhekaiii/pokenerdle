@@ -5,7 +5,12 @@
     "archive": "往期挑戰 – PokéNerdle",
     "statGuesser": "種族值挑戰 – PokéNerdle",
     "pokechain": "寶可夢鏈 – PokéNerdle",
-    "pathFinder": "路徑尋找 – PokéNerdle"
+    "pathFinder": "路徑尋找 – PokéNerdle",
+    "settings": "設定 – PokéNerdle",
+    "rulesDaily": "每日挑戰規則 – PokéNerdle",
+    "rulesPokechain": "寶可夢鏈規則 – PokéNerdle",
+    "rulesPathFinder": "路徑尋找規則 – PokéNerdle",
+    "rulesStatGuesser": "種族值挑戰規則 – PokéNerdle"
   },
   "description": {
     "root": "PokéNerdle 是一款以寶可夢為主題的網頁遊戲，充滿樂趣、挑戰和不斷演變的遊戲模式。單人遊玩或與朋友一起挑戰，證明你是真正的寶可夢迷！",
