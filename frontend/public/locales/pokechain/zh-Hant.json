@@ -16,8 +16,8 @@
     "copied": "已複製！"
   },
   "preparation": {
-    "youGoFirst": "你先手",
-    "opponentGoesFirst": "{{name}} 先手",
+    "youGoFirst": "你先開始",
+    "opponentGoesFirst": "{{name}} 先開始",
     "close": "關閉",
     "ready": "準備（{{seconds}}）",
     "opponentReady": "{{name}} 已準備"
@@ -40,8 +40,8 @@
     "opponentGuessed": "{{name}} 猜了<pokemon>{{pokemon}}</pokemon>",
     "reasons": {
       "abilityLinkDepleted": {
-        "you": "你不能使用同一個特性連結超過 {{max}} 次。",
-        "opponent": "{{name}} 不能使用同一個特性連結超過 {{max}} 次。"
+        "you": "你不能將同一個特性作為連結使用超過 {{max}} 次。",
+        "opponent": "{{name}} 不能將同一個特性作為連結使用超過 {{max}} 次。"
       },
       "evolutionLinkDepleted": {
         "you": "你不能猜同一進化鏈的寶可夢超過 {{max}} 次。",
@@ -69,8 +69,8 @@
     "confirmExitDescription": "你確定要退出遊戲嗎？",
     "cancel": "取消",
     "replay": "再玩一次",
-    "rematch": "再戰",
-    "opponentWantsRematch": "{{name}} 想要再戰"
+    "rematch": "再來一局",
+    "opponentWantsRematch": "{{name}} 想再來一局"
   },
   "linkChip": {
     "sameEvolutionLine": "同一進化鏈"
