@@ -1,7 +1,7 @@
 import { displayNameAtom } from "@/pages/Settings";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useAtomValue } from "jotai";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useSocket } from "../../hooks/useSocket";
 import {
@@ -79,10 +79,26 @@ const PokeChain: React.FC = () => {
     setIsOpponentConnected(false);
   }, [roomCode]);
 
+  // Leave the room on unmount. The leave is deferred by a tick and cancelled if
+  // this effect re-runs for the same room: in dev, StrictMode re-runs effects
+  // (cleanup, then setup) when a Suspense boundary above re-reveals, e.g. when
+  // the battle screen first suspends on the "pokemon" i18n namespace.
+  const pendingLeaveRef = useRef<{
+    roomCode: string;
+    timeout: ReturnType<typeof setTimeout>;
+  } | null>(null);
+
   useEffect(() => {
+    if (pendingLeaveRef.current?.roomCode === roomCode) {
+      clearTimeout(pendingLeaveRef.current.timeout);
+      pendingLeaveRef.current = null;
+    }
     return () => {
       if (roomCode) {
-        socket.emit("leave", roomCode);
+        pendingLeaveRef.current = {
+          roomCode,
+          timeout: setTimeout(() => socket.emit("leave", roomCode)),
+        };
       }
     };
   }, [roomCode]);
