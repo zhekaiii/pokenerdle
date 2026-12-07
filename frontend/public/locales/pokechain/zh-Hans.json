@@ -17,10 +17,10 @@
   },
   "preparation": {
     "youGoFirst": "你先手",
-    "opponentGoesFirst": "{{name}}先手",
+    "opponentGoesFirst": "{{name}} 先手",
     "close": "关闭",
     "ready": "准备（{{seconds}}）",
-    "opponentReady": "{{name}}已准备"
+    "opponentReady": "{{name}} 已准备"
   },
   "settings": {
     "title": "游戏设置",
@@ -37,15 +37,15 @@
   },
   "battle": {
     "youGuessed": "你猜了<pokemon>{{pokemon}}</pokemon>",
-    "opponentGuessed": "{{name}}猜了<pokemon>{{pokemon}}</pokemon>",
+    "opponentGuessed": "{{name}} 猜了<pokemon>{{pokemon}}</pokemon>",
     "reasons": {
       "abilityLinkDepleted": {
         "you": "你不能使用同一个特性连结超过 {{max}} 次。",
-        "opponent": "{{name}}不能使用同一个特性连结超过 {{max}} 次。"
+        "opponent": "{{name}} 不能使用同一个特性连结超过 {{max}} 次。"
       },
       "evolutionLinkDepleted": {
         "you": "你不能猜同一进化链的宝可梦超过 {{max}} 次。",
-        "opponent": "{{name}}不能猜同一进化链的宝可梦超过 {{max}} 次。"
+        "opponent": "{{name}} 不能猜同一进化链的宝可梦超过 {{max}} 次。"
       },
       "noSharedAbility": "{{pokemon}}与上一只宝可梦没有相同的特性。"
     },
@@ -54,12 +54,12 @@
       "youEndedGame": "你结束了游戏！",
       "gameOver": "游戏结束！",
       "yourTurn": "你的回合",
-      "opponentTurn": "{{name}}的回合",
+      "opponentTurn": "{{name}} 的回合",
       "youForfeited": "你认输了！",
-      "opponentForfeited": "{{name}}认输了！",
+      "opponentForfeited": "{{name}} 认输了！",
       "draw": "平局！",
       "youWon": "你赢了！",
-      "opponentWon": "{{name}}赢了！"
+      "opponentWon": "{{name}} 赢了！"
     },
     "forfeit": "认输",
     "exit": "退出",
@@ -70,13 +70,13 @@
     "cancel": "取消",
     "replay": "再玩一次",
     "rematch": "再战",
-    "opponentWantsRematch": "{{name}}想要再战"
+    "opponentWantsRematch": "{{name}} 想要再战"
   },
   "linkChip": {
     "sameEvolutionLine": "同一进化链"
   },
   "errors": {
     "roomNotFound": "找不到房间",
-    "opponentLeft": "{{name}}离开了对战！"
+    "opponentLeft": "{{name}} 离开了对战！"
   }
 }
