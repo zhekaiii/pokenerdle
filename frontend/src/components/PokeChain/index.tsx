@@ -16,6 +16,13 @@ import WaitingLobby from "./WaitingLobby";
 
 const PokeChain: React.FC = () => {
   const { t } = useTranslation("pokechain");
+  // The socket listener effect below reads t through this ref so a language
+  // switch doesn't re-run it: its cleanup's socket.off() would also remove
+  // listeners other components registered (e.g. the lobby's roomError one).
+  const tRef = useRef(t);
+  useEffect(() => {
+    tRef.current = t;
+  }, [t]);
   const socket = useSocket();
   const {
     roomCode,
@@ -53,6 +60,7 @@ const PokeChain: React.FC = () => {
     socket.on("roomError", (error) => {
       console.error(error);
       setRoomCode("");
+      const t = tRef.current;
       toast.error(
         error.code === "opponentLeft"
           ? t("errors.opponentLeft", {
@@ -73,7 +81,7 @@ const PokeChain: React.FC = () => {
       socket.off("roomError");
       socket.off("opponentJoined");
     };
-  }, [navigate, socket, t]);
+  }, [navigate, socket]);
 
   useEffect(() => {
     const roomCode = searchParams.roomCode;
