@@ -3,6 +3,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -197,6 +198,7 @@ const CarouselPrevious = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(({ className, variant = "outline", size = "icon", ...props }, ref) => {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
+  const { t } = useTranslation("common");
 
   return (
     <Button
@@ -215,7 +217,7 @@ const CarouselPrevious = React.forwardRef<
       {...props}
     >
       <ArrowLeft className="tw:h-4 tw:w-4" />
-      <span className="tw:sr-only">Previous slide</span>
+      <span className="tw:sr-only">{t("previousSlide")}</span>
     </Button>
   );
 });
@@ -226,6 +228,7 @@ const CarouselNext = React.forwardRef<
   React.ComponentProps<typeof Button>
 >(({ className, variant = "outline", size = "icon", ...props }, ref) => {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
+  const { t } = useTranslation("common");
 
   return (
     <Button
@@ -244,7 +247,7 @@ const CarouselNext = React.forwardRef<
       {...props}
     >
       <ArrowRight className="tw:h-4 tw:w-4" />
-      <span className="tw:sr-only">Next slide</span>
+      <span className="tw:sr-only">{t("nextSlide")}</span>
     </Button>
   );
 });

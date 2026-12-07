@@ -157,5 +157,16 @@
       "challengeNumber": "第 {{number}} 期",
       "attempts_other": "{{count}}/{{total}} 次嘗試"
     }
+  },
+  "statsDialog": {
+    "title": "你的每日挑戰統計",
+    "loading": "正在載入統計...",
+    "streakActive": "🔥 繼續保持！",
+    "streakStart": "💪 今天就開始連勝吧！",
+    "bestStreak": "最佳連勝",
+    "personalRecord": "🏆 個人紀錄！",
+    "guessDistribution": "猜測分佈",
+    "averageGuesses": "平均猜測次數：{{value}}",
+    "empty": "還沒有玩過遊戲。今天就開始你的 PokéNerdle 之旅吧！"
   }
 }

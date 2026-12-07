@@ -8,6 +8,7 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { ArrowLeft } from "lucide-react";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 interface Props<T> {
   options: T[];
@@ -40,10 +41,11 @@ export const ComboboxDialog = (<T,>({
   setOpen,
 }: Props<T>) => {
   const commandRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation("common");
 
   return (
     <Dialog open={open && !disabled} onOpenChange={setOpen}>
-      <DialogTitle className="tw:hidden">Pokemon Combobox</DialogTitle>
+      <DialogTitle className="tw:hidden">{t("pokemonCombobox")}</DialogTitle>
       <DialogContent
         showCloseButton={false}
         className="tw:p-0 tw:size-full tw:max-w-full tw:rounded-none tw:bg-transparent"

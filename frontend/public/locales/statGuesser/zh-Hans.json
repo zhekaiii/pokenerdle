@@ -32,7 +32,8 @@
     "perStat": "你猜:{{guess}} · 实际:{{actual}} · 差 {{delta}}",
     "statAriaTooLow": "{{stat}}: 实际 {{actual}}, 你猜 {{guess}}, 低了 {{delta}}。",
     "statAriaTooHigh": "{{stat}}: 实际 {{actual}}, 你猜 {{guess}}, 高了 {{delta}}。",
-    "statAriaExact": "{{stat}}: 实际 {{actual}}, 你猜中了。"
+    "statAriaExact": "{{stat}}: 实际 {{actual}}, 你猜中了。",
+    "accuracyLabel": "准确度：{{percent}}%"
   },
   "session": {
     "round": "第 {{n}} 轮",

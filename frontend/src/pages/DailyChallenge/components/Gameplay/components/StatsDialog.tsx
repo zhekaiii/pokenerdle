@@ -96,7 +96,7 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
         <DialogHeader>
           <DialogTitle className="tw:flex tw:items-center tw:gap-2">
             <TrendingUp className="tw:w-5 tw:h-5 tw:text-primary" />
-            Your Daily Challenge Stats
+            {t("statsDialog.title")}
           </DialogTitle>
         </DialogHeader>
 
@@ -105,7 +105,7 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
             <>
               {statsLoading ? (
                 <div className="tw:text-center tw:flex tw:items-center tw:justify-center tw:text-sm tw:h-[352px] tw:max-h-full">
-                  Loading your stats...
+                  {t("statsDialog.loading")}
                 </div>
               ) : stats && stats.num_played > 0 ? (
                 <div className="tw:relative tw:max-h-full">
@@ -114,32 +114,32 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
                       <CarouselItem>
                         <div className="tw:grid tw:grid-cols-2 tw:auto-rows-fr tw:gap-4 tw:text-center tw:h-full">
                           <StatBox
-                            label="Games Played"
+                            label={t("stats.gamesPlayed")}
                             value={stats.num_played}
                           />
 
                           <StatBox
-                            label="Win Rate"
+                            label={t("stats.winRate")}
                             value={`${stats.win_rate}%`}
                           />
 
                           <StatBox
-                            label="Current Streak"
+                            label={t("stats.currentStreak")}
                             value={stats.streak}
                             subtitle={
                               stats.streak > 0
-                                ? "🔥 Keep it going!"
-                                : "💪 Start your streak today!"
+                                ? t("statsDialog.streakActive")
+                                : t("statsDialog.streakStart")
                             }
                           />
 
                           <StatBox
-                            label="Best Streak"
+                            label={t("statsDialog.bestStreak")}
                             value={stats.max_streak}
                             subtitle={
                               stats.max_streak > 0 &&
                               stats.max_streak === stats.streak
-                                ? "🏆 Personal record!"
+                                ? t("statsDialog.personalRecord")
                                 : undefined
                             }
                           />
@@ -148,7 +148,7 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
                       <CarouselItem>
                         <div className="tw:space-y-4">
                           <div className="tw:text-center tw:text-sm tw:font-medium tw:mb-4">
-                            Guess Distribution
+                            {t("statsDialog.guessDistribution")}
                           </div>
                           <div className="tw:space-y-3">
                             {Array.from(
@@ -188,14 +188,15 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
                             )}
                           </div>
                           <span>
-                            Average Guesses:{" "}
-                            {(
-                              Object.entries(stats.histogram).reduce(
-                                (acc, [guessCount, freq]) =>
-                                  acc + Number(guessCount) * freq,
-                                0,
-                              ) / sum(Object.values(stats.histogram))
-                            ).toFixed(1)}
+                            {t("statsDialog.averageGuesses", {
+                              value: (
+                                Object.entries(stats.histogram).reduce(
+                                  (acc, [guessCount, freq]) =>
+                                    acc + Number(guessCount) * freq,
+                                  0,
+                                ) / sum(Object.values(stats.histogram))
+                              ).toFixed(1),
+                            })}
                           </span>
                         </div>
                       </CarouselItem>
@@ -206,7 +207,7 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
                 </div>
               ) : (
                 <div className="tw:text-center tw:text-sm tw:text-muted-foreground tw:py-8">
-                  No games played yet. Start your PokéNerdle journey today!
+                  {t("statsDialog.empty")}
                 </div>
               )}
             </>
@@ -226,7 +227,7 @@ const StatsDialog: React.FC<Props> = ({ open, onOpenChange }) => {
         )}
 
         <Button onClick={() => onOpenChange?.(false)} className="tw:w-full">
-          Close
+          {t("common:close")}
         </Button>
       </DialogContent>
     </Dialog>
