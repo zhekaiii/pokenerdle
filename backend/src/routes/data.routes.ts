@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  getAbilityNames,
   getPokemonIcons,
   getPokemonIdsByGeneration,
   getPokemonNames,
@@ -7,6 +8,7 @@ import {
 } from "../controllers/data.controllers.js";
 import { RouteNames } from "../data/const.js";
 import {
+  cacheAbilityNames,
   cachePokemonGenerations,
   cachePokemonIcons,
   cachePokemonNames,
@@ -16,6 +18,7 @@ import {
 const router = Router();
 
 router.get("/pokemon-names", cachePokemonNames, getPokemonNames);
+router.get("/ability-names", cacheAbilityNames, getAbilityNames);
 router.get("/pokemon-icons", cachePokemonIcons, getPokemonIcons);
 router.get(
   "/pokemon-generations",

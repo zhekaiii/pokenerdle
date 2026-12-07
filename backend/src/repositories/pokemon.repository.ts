@@ -57,6 +57,28 @@ export const getPokemonNames = async (lang: LanguageId, ids?: number[]) => {
   return pokemonDetails;
 };
 
+// Localized display names for main-series abilities, keyed by ability slug.
+// Falls back to the English name where the language has none.
+export const getAbilityNames = async (
+  lang: LanguageId,
+): Promise<Record<string, string>> => {
+  const rows: { slug: string; name: string }[] = await prisma.$queryRaw`
+    SELECT
+      a.name AS slug,
+      COALESCE(localized.name, english.name) AS name
+    FROM
+      pokemon_v2_ability a
+      LEFT JOIN pokemon_v2_abilityname localized ON localized.ability_id = a.id
+      AND localized.language_id = ${lang}
+      LEFT JOIN pokemon_v2_abilityname english ON english.ability_id = a.id
+      AND english.language_id = ${LanguageId.English}
+    WHERE
+      a.is_main_series = true
+      AND COALESCE(localized.name, english.name) IS NOT NULL;
+  `;
+  return Object.fromEntries(rows.map(({ slug, name }) => [slug, name]));
+};
+
 export const getPokemonIdsByGeneration = async (
   generation: number,
 ): Promise<number[]> => {

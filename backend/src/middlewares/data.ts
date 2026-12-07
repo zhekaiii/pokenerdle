@@ -5,6 +5,7 @@ import { getLanguageId } from "../utils/lang.js";
 
 // Bump the relevant date whenever that resource's representation changes.
 const POKEMON_NAMES_LAST_UPDATED = new Date("2026-10-31").toUTCString();
+const ABILITY_NAMES_LAST_UPDATED = new Date("2026-12-07").toUTCString();
 const POKEMON_ICONS_LAST_UPDATED = new Date(
   "2026-10-31T10:51:33Z",
 ).toUTCString();
@@ -31,6 +32,11 @@ const conditionalCache = (
 export const cachePokemonNames = conditionalCache(
   POKEMON_NAMES_LAST_UPDATED,
   (req) => `pokemon-names-${getLanguageId(String(req.query.lang ?? "en"))}`,
+);
+
+export const cacheAbilityNames = conditionalCache(
+  ABILITY_NAMES_LAST_UPDATED,
+  (req) => `ability-names-${getLanguageId(String(req.query.lang ?? "en"))}`,
 );
 
 export const cachePokemonIcons = conditionalCache(

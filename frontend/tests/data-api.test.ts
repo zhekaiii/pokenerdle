@@ -30,6 +30,14 @@ describe("reference API requests use browser-managed HTTP validation", () => {
     expect(requests[0].headers.has("If-None-Match")).toBe(false);
   });
 
+  test("ability names pass the language and return the slug-to-name map", async () => {
+    const data = { static: "静电", "fire-mane": "Fire Mane" };
+    const { api, requests } = makeApi(data);
+    expect(await api.getAbilityNames("zh-Hans")).toEqual(data);
+    expect(requests[0].url).toBe("/v1/data/ability-names");
+    expect(requests[0].params).toEqual({ lang: "zh-Hans" });
+  });
+
   test("icons preserve null entries and return the body without manual validators", async () => {
     const data = { 1: "/sprites/1.png", 2: null };
     const { api, requests } = makeApi(data);

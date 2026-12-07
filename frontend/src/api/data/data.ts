@@ -13,6 +13,13 @@ export default (axiosInstance: AxiosInstance) => ({
     );
     return data;
   },
+  getAbilityNames: async (lang: string) => {
+    const { data } = await axiosInstance.get<Record<string, string>>(
+      "/v1/data/ability-names",
+      { params: { lang } },
+    );
+    return data;
+  },
   getPokemonIcons: async () => {
     const { data } = await axiosInstance.get<Record<number, string | null>>(
       "/v1/data/pokemon-icons",

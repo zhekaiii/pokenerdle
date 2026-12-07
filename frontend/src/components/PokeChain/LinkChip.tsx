@@ -1,9 +1,9 @@
+import { useAbilityNames } from "@/hooks/useAbilityNames";
 import { cn } from "@/lib/utils";
 import clsx from "clsx";
 import { GitBranch, ShieldCheck, X } from "lucide-react";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { formatAbilityName } from "../../utils/formatters";
 import { Chip } from "../ui/Chip";
 
 type Props = {
@@ -28,6 +28,7 @@ const LinkChip: React.FC<Props> = ({
   ...props
 }) => {
   const { t } = useTranslation("pokechain");
+  const getAbilityName = useAbilityNames();
   const [frozenCount] = useState(count ?? 0);
   return (
     <Chip
@@ -40,7 +41,7 @@ const LinkChip: React.FC<Props> = ({
         {props.variant == "ability" ? <ShieldCheck /> : <GitBranch />}
         <span className="tw:mx-1">
           {props.variant == "ability"
-            ? formatAbilityName(props.abilityName)
+            ? getAbilityName(props.abilityName)
             : t("linkChip.sameEvolutionLine")}
         </span>
         <div className="tw:flex">

@@ -8,6 +8,11 @@ export const getPokemonNames = async (req: Request, res: Response) => {
   res.json(await dataService.getPokemonNames(languageId));
 };
 
+export const getAbilityNames = async (req: Request, res: Response) => {
+  const languageId = getLanguageId(String(req.query.lang ?? "en"));
+  res.json(await dataService.getAbilityNames(languageId));
+};
+
 export const getPokemonIcons = async (_req: Request, res: Response) => {
   res.json(await dataService.getPokemonIcons());
 };

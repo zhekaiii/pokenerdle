@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { useAbilityNames } from "@/hooks/useAbilityNames";
 import { usePokemonNames } from "@/hooks/usePokemonNames";
 import { MAX_LINKS } from "@/utils/pokeChainUtils";
 import { resolveSpriteUrl } from "@/utils/pokemonSprites";
@@ -7,7 +8,6 @@ import clsx from "clsx";
 import { uniqBy } from "es-toolkit";
 import { X } from "lucide-react";
 import React, { useMemo, useState } from "react";
-import { formatAbilityName } from "../../../utils/formatters";
 import { Card, CardContent } from "../../ui/Card";
 import classes from "./index.module.scss";
 
@@ -29,6 +29,7 @@ const PokemonCard: React.FC<Props> = ({
   onRemove,
 }) => {
   const pokemonNames = usePokemonNames();
+  const getAbilityName = useAbilityNames();
   const pokemonName = pokemonNames[pokemon.id];
   const [isShiny] = useState(() => Math.random() <= SHINY_PROBABILITY);
   const abilities = useMemo(
@@ -84,7 +85,7 @@ const PokemonCard: React.FC<Props> = ({
                 className={clsx(usage === MAX_LINKS && "tw:line-through")}
                 key={ability.name}
               >
-                {formatAbilityName(ability.name)}{" "}
+                {getAbilityName(ability.name)}{" "}
                 <span className="tw:text-muted-foreground tw:text-sm">
                   {usage > 0 && `${usage}/${MAX_LINKS}`}
                 </span>

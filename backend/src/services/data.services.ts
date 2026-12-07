@@ -10,6 +10,7 @@ import * as pokemonRepository from "../repositories/pokemon.repository.js";
 import { isTruthy } from "../utils/types.js";
 
 export {
+  getAbilityNames,
   getPokemonIcons,
   getPokemonIdsByGeneration,
   getPokemonNames,
