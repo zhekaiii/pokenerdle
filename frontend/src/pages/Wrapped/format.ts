@@ -1,3 +1,4 @@
+import { isSupportedLanguage } from "@pokenerdle/shared";
 import {
   WRAPPED_WINDOW_DAYS,
   WRAPPED_WINDOW_END,
@@ -10,9 +11,9 @@ import {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// i18n.language is one of the three supported codes; anything else reads English.
+// i18n.language should be a supported code; anything else reads English.
 export const toWrappedLang = (language: string): WrappedLang =>
-  language === "zh-Hans" || language === "zh-Hant" ? language : "en";
+  isSupportedLanguage(language) ? language : "en";
 
 // The English copy writes dates day first ("4 Mar"), as the rest of the story does.
 const dateLocale = (language: string) =>

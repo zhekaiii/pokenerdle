@@ -4,6 +4,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from "@/components/ui/DropdownMenu";
+import { SUPPORTED_LANGUAGES, type SupportedLanguage } from "@pokenerdle/shared";
 import clsx from "clsx";
 import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -15,11 +16,16 @@ import {
   SelectValue,
 } from "./ui/Select";
 
-const languages = [
-  { code: "en", name: "English" },
-  { code: "zh-Hans", name: "简体中文", beta: true },
-  { code: "zh-Hant", name: "繁体中文", beta: true },
-];
+const LANGUAGE_LABELS: Record<SupportedLanguage, { name: string; beta?: boolean }> = {
+  en: { name: "English" },
+  "zh-Hans": { name: "简体中文", beta: true },
+  "zh-Hant": { name: "繁体中文", beta: true },
+};
+
+const languages = SUPPORTED_LANGUAGES.map((code) => ({
+  code,
+  ...LANGUAGE_LABELS[code],
+}));
 
 export const LanguageDropdownSelector: React.FC = () => {
   const { i18n, t } = useTranslation();

@@ -1,7 +1,7 @@
 import {
   Ability,
-  AbilityLang,
   PokemonNamesResponse,
+  SUPPORTED_LANGUAGES,
   PokemonWithAbilities,
   StatGuessScope,
   StatGuessStats,
@@ -91,8 +91,7 @@ export const getRandomPokemonIdWithMultipleAbilities = async () => {
   return result[0].pokemon_id;
 };
 
-const ABILITY_LANGS: AbilityLang[] = ["en", "zh-Hans", "zh-Hant"];
-const ABILITY_LANGUAGE_IDS = ABILITY_LANGS.map(getLanguageId);
+const ABILITY_LANGUAGE_IDS = SUPPORTED_LANGUAGES.map(getLanguageId);
 
 /**
  * Prisma `include` for a Pokemon's abilities with their names in the app
@@ -119,7 +118,7 @@ type QueriedAbility = Prisma.pokemon_v2_abilityGetPayload<
 
 const prettifyAbility = (ability: QueriedAbility): Ability => {
   const names: Ability["names"] = {};
-  for (const lang of ABILITY_LANGS) {
+  for (const lang of SUPPORTED_LANGUAGES) {
     const name = ability.pokemon_v2_abilityname.find(
       ({ language_id }) => language_id === getLanguageId(lang),
     )?.name;
@@ -484,7 +483,6 @@ export const getMetagameFormats = async () => {
   }));
 };
 
-const WRAPPED_LANGS: WrappedLang[] = ["en", "zh-Hans", "zh-Hant"];
 
 // Types (lowercase English ids) for the given Pokemon, in slot order. Pokemon with no types are absent.
 export const getPokemonTypes = async (ids: number[]): Promise<Map<number, string[]>> => {
@@ -514,7 +512,7 @@ export const getWrappedPokemonInfo = async (
 
   const [namesByLang, typesById, spriteRows] = await Promise.all([
     Promise.all(
-      WRAPPED_LANGS.map(async (lang) => {
+      SUPPORTED_LANGUAGES.map(async (lang) => {
         const names = await getPokemonNames(getLanguageId(lang), ids);
         return [lang, new Map(names.map((n) => [n.id, n.name || n.speciesName]))] as const;
       }),

@@ -1,6 +1,7 @@
 import { userAtom } from "@/atoms/auth";
 import { themeAtom } from "@/atoms/theme";
 import { ErrorPage } from "@/layout/ErrorPage";
+import { SUPPORTED_LANGUAGES } from "@pokenerdle/shared";
 import {
   AnyRouteMatch,
   createRootRouteWithContext,
@@ -67,21 +68,14 @@ function RootLayout() {
           rel="canonical"
           href={`https://pokenerdle.app${location.pathname}`}
         />
-        <link
-          rel="alternate"
-          hrefLang="en"
-          href={`https://pokenerdle.app${location.pathname}?lang=en`}
-        />
-        <link
-          rel="alternate"
-          hrefLang="zh-Hans"
-          href={`https://pokenerdle.app${location.pathname}?lang=zh-Hans`}
-        />
-        <link
-          rel="alternate"
-          hrefLang="zh-Hant"
-          href={`https://pokenerdle.app${location.pathname}?lang=zh-Hant`}
-        />
+        {SUPPORTED_LANGUAGES.map((lang) => (
+          <link
+            key={lang}
+            rel="alternate"
+            hrefLang={lang}
+            href={`https://pokenerdle.app${location.pathname}?lang=${lang}`}
+          />
+        ))}
         <meta
           property="og:url"
           content={`https://pokenerdle.app${location.pathname}?lang=${i18n.language}`}

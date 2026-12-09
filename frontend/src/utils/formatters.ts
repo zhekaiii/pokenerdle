@@ -1,4 +1,4 @@
-import { Ability, AbilityLang } from "@pokenerdle/shared";
+import { Ability, isSupportedLanguage } from "@pokenerdle/shared";
 
 export const formatAbilityName = (abilityName: string) => {
   return abilityName
@@ -12,6 +12,6 @@ export const formatPokemonHeight = (height: number | null) =>
 
 // Localized ability name, falling back to English, then to the prettified slug.
 export const getAbilityDisplayName = (ability: Ability, lang: string) =>
-  ability.names[lang as AbilityLang] ??
+  (isSupportedLanguage(lang) ? ability.names[lang] : undefined) ??
   ability.names.en ??
   formatAbilityName(ability.name);

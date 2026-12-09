@@ -3,6 +3,7 @@ import {
   parseCookieHeader,
   serializeCookieHeader,
 } from "@supabase/ssr";
+import { SUPPORTED_LANGUAGES } from "@pokenerdle/shared";
 import dotenv from "dotenv";
 import express from "express";
 import i18n from "i18next";
@@ -25,7 +26,7 @@ i18n
   .use(i18nMiddleware.LanguageDetector)
   .use(FsBackend)
   .init({
-    preload: ["en", "zh-Hans", "zh-Hant"],
+    preload: [...SUPPORTED_LANGUAGES],
     ns: fs.readdirSync(path.join(import.meta.dirname, "./public/locales")),
     defaultNS: "common",
     fallbackNS: "common",

@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from "../lang.js";
+
 export const WRAPPED_YEAR = 2026;
 export const WRAPPED_WINDOW_START = "2026-01-01";
 export const WRAPPED_WINDOW_END = "2026-11-30";
@@ -22,7 +24,7 @@ export const WRAPPED_MAX_BATTLE_MS = 60 * 60 * 1000;
 
 export type WrappedPhase = "before" | "live" | "closed";
 export type WrappedFinish = "standard" | "foil" | "gold" | "rainbow";
-export type WrappedLang = "en" | "zh-Hans" | "zh-Hant";
+export type WrappedLang = SupportedLanguage;
 
 // date: yyyy-MM-dd, pokemonId: that day's answer
 export interface WrappedSolve {
