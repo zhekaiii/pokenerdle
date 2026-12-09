@@ -3,7 +3,8 @@ import clsx from "clsx";
 import { GitBranch, ShieldCheck, X } from "lucide-react";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { formatAbilityName } from "../../utils/formatters";
+import { Ability } from "@pokenerdle/shared";
+import { getAbilityDisplayName } from "../../utils/formatters";
 import { Chip } from "../ui/Chip";
 
 type Props = {
@@ -16,7 +17,7 @@ type Props = {
     }
   | {
       variant: "ability";
-      abilityName: string;
+      ability: Ability;
       count?: number;
     }
 );
@@ -27,7 +28,7 @@ const LinkChip: React.FC<Props> = ({
   count = 0,
   ...props
 }) => {
-  const { t } = useTranslation("pokechain");
+  const { t, i18n } = useTranslation("pokechain");
   const [frozenCount] = useState(count ?? 0);
   return (
     <Chip
@@ -40,7 +41,7 @@ const LinkChip: React.FC<Props> = ({
         {props.variant == "ability" ? <ShieldCheck /> : <GitBranch />}
         <span className="tw:mx-1">
           {props.variant == "ability"
-            ? formatAbilityName(props.abilityName)
+            ? getAbilityDisplayName(props.ability, i18n.language)
             : t("linkChip.sameEvolutionLine")}
         </span>
         <div className="tw:flex">

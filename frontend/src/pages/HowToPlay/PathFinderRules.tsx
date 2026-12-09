@@ -3,25 +3,43 @@ import LinkChip from "@/components/PokeChain/LinkChip";
 import PokemonCard from "@/components/recyclables/PokemonCard";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { PokemonWithAbilities } from "@pokenerdle/shared";
+import { Ability, PokemonWithAbilities } from "@pokenerdle/shared";
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";
 import React from "react";
 import { Trans, useTranslation } from "react-i18next";
+
+const OVERGROW: Ability = {
+  id: 65,
+  name: "overgrow",
+  names: { en: "Overgrow", "zh-Hans": "茂盛", "zh-Hant": "茂盛" },
+};
+
+const CHLOROPHYLL: Ability = {
+  id: 34,
+  name: "chlorophyll",
+  names: { en: "Chlorophyll", "zh-Hans": "叶绿素", "zh-Hant": "葉綠素" },
+};
+
+const UNBURDEN: Ability = {
+  id: 84,
+  name: "unburden",
+  names: { en: "Unburden", "zh-Hans": "轻装", "zh-Hant": "輕裝" },
+};
+
+const SOLAR_POWER: Ability = {
+  id: 94,
+  name: "solar-power",
+  names: { en: "Solar Power", "zh-Hans": "太阳之力", "zh-Hant": "太陽之力" },
+};
 
 const BULBASAUR: PokemonWithAbilities = {
   id: 1,
   name: "bulbasaur",
   pokemon_species_id: 1,
   abilities: [
-    {
-      id: 65,
-      name: "overgrow",
-    },
-    {
-      id: 34,
-      name: "chlorophyll",
-    },
+    OVERGROW,
+    CHLOROPHYLL,
   ],
   speciesName: "bulbasaur",
   sprites: {
@@ -37,14 +55,8 @@ const TREECKO: PokemonWithAbilities = {
   name: "treecko",
   pokemon_species_id: 252,
   abilities: [
-    {
-      id: 65,
-      name: "overgrow",
-    },
-    {
-      id: 34,
-      name: "unburden",
-    },
+    OVERGROW,
+    UNBURDEN,
   ],
   speciesName: "treecko",
   sprites: {
@@ -60,14 +72,8 @@ const SUNFLORA: PokemonWithAbilities = {
   name: "sunflora",
   pokemon_species_id: 192,
   abilities: [
-    {
-      id: 34,
-      name: "chlorophyll",
-    },
-    {
-      id: 180,
-      name: "solar-power",
-    },
+    CHLOROPHYLL,
+    SOLAR_POWER,
   ],
   speciesName: "sunflora",
   sprites: {
@@ -128,11 +134,11 @@ const PathFinderRules: React.FC = () => {
           <div className={clsx("tw:mt-2", battleBoardClasses["BattleBoard"])}>
             <PokemonCard pokemon={TREECKO} showAbility />
             <div className={battleBoardClasses["BattleBoard__Separator"]} />
-            <LinkChip variant="ability" abilityName="overgrow" />
+            <LinkChip variant="ability" ability={OVERGROW} />
             <div className={battleBoardClasses["BattleBoard__Separator"]} />
             <PokemonCard pokemon={BULBASAUR} showAbility />
             <div className={battleBoardClasses["BattleBoard__Separator"]} />
-            <LinkChip variant="ability" abilityName="chlorophyll" />
+            <LinkChip variant="ability" ability={CHLOROPHYLL} />
             <div className={battleBoardClasses["BattleBoard__Separator"]} />
             <PokemonCard pokemon={SUNFLORA} showAbility />
           </div>

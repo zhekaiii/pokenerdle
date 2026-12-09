@@ -52,7 +52,7 @@ const BattleBoard: React.FC<Props> = ({
                 <LinkChip
                   key={ability.name}
                   variant="ability"
-                  abilityName={ability.name}
+                  ability={ability}
                   count={sharedLinks[ability.name]}
                 />
               )

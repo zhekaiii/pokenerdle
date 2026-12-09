@@ -36,9 +36,7 @@ export const validatePokemon = async (
     prisma.pokemon_v2_pokemon.findUniqueOrThrow({
       where: { id: pokemonGuess.id },
       include: {
-        pokemon_v2_pokemonability: {
-          select: { pokemon_v2_ability: true },
-        },
+        pokemon_v2_pokemonability: pokemonRepository.ABILITIES_INCLUDE,
         pokemon_v2_pokemonspecies: {
           include: {
             pokemon_v2_pokemon: true,

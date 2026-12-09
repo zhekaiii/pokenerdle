@@ -1,3 +1,5 @@
+import type { SupportedLanguage } from "./lang.js";
+
 export type PokemonNamesResponse = {
   id: number;
   name: string;
@@ -10,9 +12,12 @@ type Pokemon = {
   pokemon_species_id: number | null;
 };
 
-type Ability = {
-  name: string;
+export type Ability = {
   id: number;
+  // PokeAPI identifier, e.g. "lightning-rod". Used as the key for link counts.
+  name: string;
+  // Display names per app language. A language may be missing.
+  names: Partial<Record<SupportedLanguage, string>>;
 };
 
 export type PokemonWithAbilities = Pokemon & {

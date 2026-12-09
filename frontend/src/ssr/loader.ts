@@ -1,10 +1,7 @@
 import { createApi } from "@/api";
 import { setSSRPokemonIconsData } from "@/hooks/usePokemonIcons";
 import { setSSRPokemonNamesData } from "@/hooks/usePokemonNames";
-import { PokemonNamesResponse } from "@pokenerdle/shared";
-
-// Supported languages for Pokemon names
-const SUPPORTED_LANGUAGES = ["en", "zh-Hans", "zh-Hant"];
+import { PokemonNamesResponse, SUPPORTED_LANGUAGES } from "@pokenerdle/shared";
 
 /**
  * Fetches Pokemon icons and names data for SSR and caches it globally.
