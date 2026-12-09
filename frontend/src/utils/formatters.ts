@@ -1,3 +1,5 @@
+import { Ability, AbilityLang } from "@pokenerdle/shared";
+
 export const formatAbilityName = (abilityName: string) => {
   return abilityName
     .split("-")
@@ -7,3 +9,9 @@ export const formatAbilityName = (abilityName: string) => {
 
 export const formatPokemonHeight = (height: number | null) =>
   ((height ?? 0) / 10).toFixed(1);
+
+// Localized ability name, falling back to English, then to the prettified slug.
+export const getAbilityDisplayName = (ability: Ability, lang: string) =>
+  ability.names[lang as AbilityLang] ??
+  ability.names.en ??
+  formatAbilityName(ability.name);

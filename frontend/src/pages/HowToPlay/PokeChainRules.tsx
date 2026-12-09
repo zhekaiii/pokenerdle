@@ -4,25 +4,37 @@ import LinkChip from "@/components/PokeChain/LinkChip";
 import PokemonCard from "@/components/recyclables/PokemonCard";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
-import { PokemonWithAbilities } from "@pokenerdle/shared";
+import { Ability, PokemonWithAbilities } from "@pokenerdle/shared";
 import { Link } from "@tanstack/react-router";
 import clsx from "clsx";
 import React, { useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
+
+const STATIC: Ability = {
+  id: 9,
+  name: "static",
+  names: { en: "Static", "zh-Hans": "静电", "zh-Hant": "靜電" },
+};
+
+const LIGHTNING_ROD: Ability = {
+  id: 31,
+  name: "lightning-rod",
+  names: { en: "Lightning Rod", "zh-Hans": "避雷针", "zh-Hant": "避雷針" },
+};
+
+const PLUS: Ability = {
+  id: 57,
+  name: "plus",
+  names: { en: "Plus", "zh-Hans": "正电", "zh-Hant": "正電" },
+};
 
 const PIKACHU: PokemonWithAbilities = {
   id: 25,
   name: "pikachu",
   pokemon_species_id: 25,
   abilities: [
-    {
-      id: 9,
-      name: "static",
-    },
-    {
-      id: 31,
-      name: "lightning-rod",
-    },
+    STATIC,
+    LIGHTNING_ROD,
   ],
   speciesName: "pikachu",
   sprites: {
@@ -38,14 +50,8 @@ const RAICHU: PokemonWithAbilities = {
   name: "raichu",
   pokemon_species_id: 26,
   abilities: [
-    {
-      id: 9,
-      name: "static",
-    },
-    {
-      id: 31,
-      name: "lightning-rod",
-    },
+    STATIC,
+    LIGHTNING_ROD,
   ],
   speciesName: "raichu",
   sprites: {
@@ -61,14 +67,8 @@ const MAREEP: PokemonWithAbilities = {
   name: "mareep",
   pokemon_species_id: 179,
   abilities: [
-    {
-      id: 9,
-      name: "static",
-    },
-    {
-      id: 57,
-      name: "plus",
-    },
+    STATIC,
+    PLUS,
   ],
   speciesName: "mareep",
   sprites: {
@@ -149,7 +149,7 @@ const PokeChainRules: React.FC = () => {
             <div className={clsx("tw:mt-2", battleBoardClasses["BattleBoard"])}>
               <PokemonCard pokemon={PIKACHU} showAbility={showAbility} />
               <div className={battleBoardClasses["BattleBoard__Separator"]} />
-              <LinkChip variant="ability" abilityName="Static" count={1} />
+              <LinkChip variant="ability" ability={STATIC} count={1} />
               <div className={battleBoardClasses["BattleBoard__Separator"]} />
               <PokemonCard
                 pokemon={MAREEP}
@@ -176,7 +176,7 @@ const PokeChainRules: React.FC = () => {
                     <LinkChip
                       className="tw:align-middle"
                       variant="ability"
-                      abilityName="Static"
+                      ability={STATIC}
                       count={1}
                     />
                   ),
@@ -187,7 +187,7 @@ const PokeChainRules: React.FC = () => {
               >
                 <PokemonCard pokemon={PIKACHU} showAbility={showAbility} />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />
-                <LinkChip variant="ability" abilityName="Static" count={1} />
+                <LinkChip variant="ability" ability={STATIC} count={1} />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />
                 <PokemonCard
                   pokemon={MAREEP}
@@ -197,7 +197,7 @@ const PokeChainRules: React.FC = () => {
                   }}
                 />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />
-                <LinkChip variant="ability" abilityName="Static" count={2} />
+                <LinkChip variant="ability" ability={STATIC} count={2} />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />
                 <PokemonCard
                   pokemon={RAICHU}
@@ -217,10 +217,10 @@ const PokeChainRules: React.FC = () => {
                 <PokemonCard pokemon={PIKACHU} showAbility={showAbility} />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />
                 <LinkChip variant="evolution" count={1} />
-                <LinkChip variant="ability" abilityName="Static" count={1} />
+                <LinkChip variant="ability" ability={STATIC} count={1} />
                 <LinkChip
                   variant="ability"
-                  abilityName="Lightning Rod"
+                  ability={LIGHTNING_ROD}
                   count={1}
                 />
                 <div className={battleBoardClasses["BattleBoard__Separator"]} />

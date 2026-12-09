@@ -7,7 +7,8 @@ import clsx from "clsx";
 import { uniqBy } from "es-toolkit";
 import { X } from "lucide-react";
 import React, { useMemo, useState } from "react";
-import { formatAbilityName } from "../../../utils/formatters";
+import { useTranslation } from "react-i18next";
+import { getAbilityDisplayName } from "../../../utils/formatters";
 import { Card, CardContent } from "../../ui/Card";
 import classes from "./index.module.scss";
 
@@ -28,6 +29,7 @@ const PokemonCard: React.FC<Props> = ({
   sharedLinks = {},
   onRemove,
 }) => {
+  const { i18n } = useTranslation();
   const pokemonNames = usePokemonNames();
   const pokemonName = pokemonNames[pokemon.id];
   const [isShiny] = useState(() => Math.random() <= SHINY_PROBABILITY);
@@ -84,7 +86,7 @@ const PokemonCard: React.FC<Props> = ({
                 className={clsx(usage === MAX_LINKS && "tw:line-through")}
                 key={ability.name}
               >
-                {formatAbilityName(ability.name)}{" "}
+                {getAbilityDisplayName(ability, i18n.language)}{" "}
                 <span className="tw:text-muted-foreground tw:text-sm">
                   {usage > 0 && `${usage}/${MAX_LINKS}`}
                 </span>

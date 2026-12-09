@@ -51,7 +51,7 @@ const PathBoard: React.FC<Props> = ({
                   <LinkChip
                     key={ability.name}
                     variant="ability"
-                    abilityName={ability.name}
+                    ability={ability}
                     count={0} // Don't show usage count in path finder
                   />
                 )
